@@ -1,0 +1,84 @@
+name: Build KahaniBox Android APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+          package-manager-cache: false
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v6
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Prepare www folder and copy index.html
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+
+      - name: Initialize Capacitor (KahaniBox / com.kahanibox.app)
+        run: |
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "KahaniBox" "com.kahanibox.app" --web-dir www
+
+      - name: Add Android platform and sync web assets
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Build Debug APK with Gradle
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Verify APK exists
+        run: |
+          ls -lh android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload APK as Actions artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: kahanibox-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish APK to GitHub Releases (latest)
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: latest
+          name: KahaniBox Latest APK
+          body: |
+            Automated Android APK build for **KahaniBox** (`com.kahanibox.app`).
+
+            - Direct APK Download: `app-debug.apk`
+            - Built with Capacitor 6, Node.js 20, Java 17 & Gradle
+            - 100% offline-first Hinglish Stories App
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          prerelease: false
+          make_latest: "true"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
