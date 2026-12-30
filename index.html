@@ -335,6 +335,12 @@
       color: var(--text-muted);
     }
 
+    .search-box input[type="search"]::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+
     .search-clear-btn {
       width: 24px;
       height: 24px;
@@ -1095,6 +1101,486 @@
       border-color: var(--accent);
     }
 
+    /* =====================================================================
+       OFFLINE AUDIO NARRATION (TTS) PLAYER BAR, HIGHLIGHT & 10 VOICE PROFILES
+       ===================================================================== */
+    .reader-scroll.audio-open {
+      padding-bottom: calc(206px + var(--safe-bottom));
+    }
+
+    .reader-body p[data-ch] {
+      border-radius: 10px;
+      padding: 4px 8px;
+      margin-left: -8px;
+      margin-right: -8px;
+      transition: background-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .reader-scroll.audio-open .reader-body p[data-ch] {
+      cursor: pointer;
+    }
+
+    .reader-body p.tts-active {
+      background-color: #252538;
+      box-shadow: inset 3px 0 0 var(--reader-accent, var(--accent));
+      padding-left: 12px;
+      opacity: 1;
+    }
+
+    [data-theme="light"] .reader-body p.tts-active {
+      background-color: #E7ECFA;
+    }
+
+    [data-theme="sepia"] .reader-body p.tts-active {
+      background-color: #E6D8B8;
+    }
+
+    .audio-player-bar {
+      position: absolute;
+      left: 50%;
+      bottom: calc(74px + var(--safe-bottom));
+      width: calc(100% - 20px);
+      max-width: 500px;
+      transform: translateX(-50%) translateY(18px);
+      padding: 10px 11px;
+      border-radius: 18px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-float);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      z-index: 21;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .audio-player-bar.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .audio-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .audio-status-wrap {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .audio-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .audio-eq span {
+      width: 2.5px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--accent-2);
+      transition: height 0.15s ease;
+    }
+
+    .audio-player-bar.playing .audio-eq span:nth-child(1) {
+      animation: eqBar 0.72s ease-in-out infinite alternate;
+    }
+    .audio-player-bar.playing .audio-eq span:nth-child(2) {
+      animation: eqBar 0.56s ease-in-out 0.15s infinite alternate;
+    }
+    .audio-player-bar.playing .audio-eq span:nth-child(3) {
+      animation: eqBar 0.8s ease-in-out 0.3s infinite alternate;
+    }
+
+    @keyframes eqBar {
+      from { height: 4px; }
+      to { height: 13px; }
+    }
+
+    .audio-status-text {
+      font-size: 11.5px;
+      font-weight: 650;
+      color: var(--text-sec);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .audio-close-mini {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .audio-close-mini:active { background: var(--card-hover); }
+
+    .audio-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .audio-play-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
+      transition: transform 0.12s ease, filter 0.14s ease;
+    }
+    .audio-play-btn:active { transform: scale(0.92); filter: brightness(0.95); }
+
+    .audio-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .audio-icon-btn:active { background: var(--card-hover); transform: scale(0.94); }
+    .audio-icon-btn.active {
+      color: var(--accent-2);
+      border-color: rgba(20, 184, 166, 0.45);
+      background: var(--accent-2-soft);
+    }
+
+    .audio-chip-btn {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 11px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .audio-chip-btn:active { background: var(--card-hover); transform: scale(0.95); }
+    .audio-chip-btn.voice-btn {
+      flex: 1;
+      min-width: 0;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .audio-chip-btn.voice-btn span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .audio-chip-btn.timer-active {
+      color: #FBBF24;
+      border-color: rgba(251, 191, 36, 0.42);
+      background: rgba(251, 191, 36, 0.12);
+    }
+    [data-theme="light"] .audio-chip-btn.timer-active,
+    [data-theme="sepia"] .audio-chip-btn.timer-active {
+      color: #B45309;
+    }
+
+    /* Bottom Sheet (Voice Profiles + Sleep Timer) */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.64);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 110;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      backdrop-filter: blur(4px);
+    }
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet-box {
+      width: 100%;
+      max-width: 540px;
+      max-height: 82dvh;
+      background: var(--bg-elev);
+      border-top: 1px solid var(--border-strong);
+      border-radius: 24px 24px 0 0;
+      padding: 10px 16px calc(20px + var(--safe-bottom));
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.45);
+      transform: translateY(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .sheet-backdrop.open .sheet-box {
+      transform: translateY(0);
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      margin: 0 auto 12px;
+      flex-shrink: 0;
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+      flex-shrink: 0;
+    }
+
+    .sheet-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .sheet-sub {
+      font-size: 12px;
+      color: var(--text-sec);
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .sheet-scroll {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+      min-height: 0;
+      padding-bottom: 4px;
+    }
+
+    /* 10 Voice Cards Grid */
+    .voice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .voice-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 11px 10px 10px;
+      border-radius: 15px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      text-align: left;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+      cursor: pointer;
+    }
+    .voice-card:active { transform: scale(0.97); }
+    .voice-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .voice-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .voice-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .voice-test-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 8px;
+      border-radius: 99px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .voice-test-btn:active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+    .voice-test-btn.testing {
+      background: var(--accent-2);
+      color: #0F0F13;
+      border-color: var(--accent-2);
+    }
+
+    .voice-name {
+      font-size: 12.5px;
+      font-weight: 750;
+      color: var(--text);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .voice-desc {
+      font-size: 10.5px;
+      color: var(--text-sec);
+      line-height: 1.25;
+    }
+
+    .voice-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .voice-meta span {
+      font-size: 9.5px;
+      font-weight: 650;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+    }
+    [data-theme="light"] .voice-meta span { background: rgba(15, 15, 30, 0.06); }
+    [data-theme="sepia"] .voice-meta span { background: rgba(88, 63, 32, 0.09); }
+
+    /* Sleep Timer Options */
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 6px;
+    }
+    .timer-chip {
+      padding: 13px 12px;
+      border-radius: 13px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .timer-chip.active {
+      border-color: var(--accent-2);
+      background: var(--accent-2-soft);
+      color: var(--accent-2);
+    }
+    [data-theme="light"] .timer-chip.active,
+    [data-theme="sepia"] .timer-chip.active {
+      color: #0F766E;
+    }
+    .timer-chip.full {
+      grid-column: span 2;
+    }
+
+    /* Settings Audio Section */
+    .speed-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .speed-chip {
+      padding: 9px 4px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sec);
+      text-align: center;
+    }
+    .speed-chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+    .audio-engine-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 650;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--accent-2-soft);
+      color: var(--accent-2);
+      margin-bottom: 12px;
+    }
+    [data-theme="light"] .audio-engine-badge,
+    [data-theme="sepia"] .audio-engine-badge {
+      color: #0F766E;
+    }
+    .voice-select-dropdown {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 650;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .voice-grid-settings {
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 2px;
+      margin-bottom: 14px;
+    }
+
     /* Chapter Jump Sheet */
     .chapter-sheet-list {
       display: flex;
@@ -1730,12 +2216,31 @@
       box-shadow: var(--shadow-float);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease, bottom 0.2s ease;
       z-index: 120;
       white-space: nowrap;
       max-width: 90vw;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    body.audio-bar-visible .toast {
+      bottom: calc(182px + var(--safe-bottom));
+    }
+
+    .voice-grid-settings, .sheet-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+    .voice-grid-settings::-webkit-scrollbar, .sheet-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .voice-grid-settings::-webkit-scrollbar-track, .sheet-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .voice-grid-settings::-webkit-scrollbar-thumb, .sheet-scroll::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 99px;
     }
 
     .toast.show {
@@ -1870,6 +2375,33 @@
         <article id="reader-article"></article>
       </div>
 
+      <!-- Floating Audio Narration Player Bar -->
+      <div class="audio-player-bar" id="audio-player-bar" role="region" aria-label="Audio Narration Player">
+        <div class="audio-bar-top">
+          <div class="audio-status-wrap">
+            <div class="audio-eq" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="audio-status-text" id="audio-status-text">Ready • Tap Play to listen</div>
+          </div>
+          <button class="audio-close-mini" id="audio-close-btn" type="button" aria-label="Hide Audio Bar">✕</button>
+        </div>
+        <div class="audio-controls-row">
+          <button class="audio-play-btn" id="audio-play-pause-btn" type="button" aria-label="Play Narration">
+            <svg id="audio-play-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <button class="audio-icon-btn" id="audio-stop-btn" type="button" aria-label="Stop Narration" title="Stop">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+          </button>
+          <button class="audio-chip-btn" id="audio-speed-btn" type="button" aria-label="Change Speed" title="Playback Speed">1x</button>
+          <button class="audio-chip-btn voice-btn" id="audio-voice-btn" type="button" aria-label="Choose Voice Profile">
+            <span id="audio-voice-label">🎙 Narrator</span>
+          </button>
+          <button class="audio-chip-btn" id="audio-timer-btn" type="button" aria-label="Sleep Timer" title="Sleep Timer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+            <span id="audio-timer-label">Off</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Floating Bottom Mini Controls -->
       <div class="reader-float-pill" role="toolbar" aria-label="Reader Controls">
         <button class="pill-icon-btn" id="pill-bookmark" type="button" aria-label="Bookmark">
@@ -1958,6 +2490,36 @@
             <div class="font-preview">
               Kissa #421: Raat ke barah baj rahe the, aur purani haveli se dabi hui aawaz aa rahi thi...
             </div>
+          </div>
+
+          <!-- Audio Narration (TTS) -->
+          <div class="settings-card">
+            <h3 class="settings-group-title">Audio Narration (Offline TTS)</h3>
+            <div class="audio-engine-badge" id="settings-tts-engine">Detecting TTS engine...</div>
+
+            <span class="settings-label">Default Aawaz (10 Voice Profiles)</span>
+            <select class="voice-select-dropdown" id="settings-voice-select" aria-label="Select Voice Profile"></select>
+            <div class="voice-grid voice-grid-settings" id="settings-voice-grid"></div>
+
+            <span class="settings-label">Default Speed</span>
+            <div class="speed-grid" role="group" aria-label="Narration Speed">
+              <button class="speed-chip" type="button" data-speed-opt="0.75">0.75x</button>
+              <button class="speed-chip active" type="button" data-speed-opt="1">1x</button>
+              <button class="speed-chip" type="button" data-speed-opt="1.25">1.25x</button>
+              <button class="speed-chip" type="button" data-speed-opt="1.5">1.5x</button>
+            </div>
+
+            <span class="settings-label">Voice Pitch (<span id="settings-pitch-val">1.00</span>)</span>
+            <div class="font-slider-row" style="margin-bottom:14px;">
+              <span>Deep</span>
+              <input class="kb-slider" id="settings-pitch-slider" type="range" min="0.50" max="2.00" step="0.05" value="1.00" aria-label="Voice pitch" />
+              <span>High</span>
+            </div>
+
+            <button class="btn-primary" id="settings-test-voice-btn" type="button" style="width:100%;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              Test Voice
+            </button>
           </div>
 
           <!-- Data & Privacy -->
@@ -2079,6 +2641,40 @@
       <div class="chapter-sheet-list" id="chapter-sheet-list"></div>
       <div class="modal-actions" style="margin-top:14px;">
         <button class="btn-secondary" id="chapter-modal-close" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Voice Profiles Bottom Sheet (10 Selectable Voices) -->
+  <div class="sheet-backdrop" id="voice-sheet" role="dialog" aria-modal="true" aria-label="Choose Voice Profile">
+    <div class="sheet-box">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 class="sheet-title">Aawaz Chunein (10 Voices)</h3>
+        <button class="icon-btn" id="voice-sheet-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="sheet-sub" id="voice-sheet-sub">Har card par "Test ▶" daba kar aawaz sunein — pasandida aawaz auto-save ho jayegi.</p>
+      <div class="sheet-scroll">
+        <div class="voice-grid" id="voice-sheet-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sleep Timer Bottom Sheet -->
+  <div class="sheet-backdrop" id="timer-sheet" role="dialog" aria-modal="true" aria-label="Sleep Timer">
+    <div class="sheet-box">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 class="sheet-title">Sleep Timer</h3>
+        <button class="icon-btn" id="timer-sheet-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="sheet-sub">Timer khatam hote hi audio apne aap pause ho jayega.</p>
+      <div class="timer-grid" id="timer-sheet-grid">
+        <button class="timer-chip active" type="button" data-timer-opt="off">Off</button>
+        <button class="timer-chip" type="button" data-timer-opt="10">10 min</button>
+        <button class="timer-chip" type="button" data-timer-opt="20">20 min</button>
+        <button class="timer-chip" type="button" data-timer-opt="30">30 min</button>
+        <button class="timer-chip full" type="button" data-timer-opt="eos">End of Story (Part 5 tak)</button>
       </div>
     </div>
   </div>
@@ -3087,6 +3683,9 @@
       const defaultState = {
         theme: "dark",
         fontSize: 17,
+        voiceId: "narrator",
+        ttsSpeed: 1,
+        ttsPitch: 1.0,
         bookmarks: [],      // array of storyIds (newest first)
         history: {}         // { [storyId]: { progress: 0-100, scrollTop, chapterIdx, updatedAt, readTime } }
       };
@@ -3098,9 +3697,15 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return structuredClone(defaultState);
           const parsed = JSON.parse(raw);
+          const validSpeeds = [0.75, 1, 1.25, 1.5];
+          const parsedSpeed = Number(parsed.ttsSpeed);
+          const parsedPitch = Number(parsed.ttsPitch);
           return {
             theme: ["dark", "light", "sepia"].includes(parsed.theme) ? parsed.theme : "dark",
             fontSize: Math.min(24, Math.max(14, Number(parsed.fontSize) || 17)),
+            voiceId: typeof parsed.voiceId === "string" && parsed.voiceId ? parsed.voiceId : "narrator",
+            ttsSpeed: validSpeeds.includes(parsedSpeed) ? parsedSpeed : 1,
+            ttsPitch: Number.isFinite(parsedPitch) ? Math.min(2.0, Math.max(0.5, parsedPitch)) : 1.0,
             bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks.filter(n => n >= 1 && n <= TOTAL_STORIES) : [],
             history: parsed.history && typeof parsed.history === "object" ? parsed.history : {}
           };
@@ -3264,7 +3869,7 @@
       function switchView(viewName) {
         if (activeView === "reader" && viewName !== "reader") {
           stopAutoSave();
-          stopSpeech();
+          stopSpeech(true);
           saveReaderProgress();
         }
         activeView = viewName;
@@ -3283,7 +3888,10 @@
 
         if (viewName === "history") renderHistoryList();
         if (viewName === "saved") renderSavedList();
-        if (viewName === "settings") updateStats();
+        if (viewName === "settings") {
+          updateStats();
+          syncAudioSettingsUi();
+        }
       }
 
       /* =================================================================
@@ -3503,8 +4111,10 @@
       function openStory(storyId, originView) {
         const id = Math.max(1, Math.min(TOTAL_STORIES, Number(storyId) || 1));
         if (originView) previousViewBeforeReader = originView;
-        stopSpeech();
+        stopSpeech(false);
         stopAutoSave();
+        ttsChIdx = 0;
+        ttsParaIdx = 0;
 
         const story = generateFullStory(id);
         currentStory = story;
@@ -3518,7 +4128,7 @@
           <div class="chapter-block" data-chapter-idx="${idx}" id="chapter-${idx}">
             <h3 class="chapter-heading">${escapeHtml(ch.title)}</h3>
             <div class="reader-body">
-              ${ch.paragraphs.map(p => `<p class="${p.isDialogue ? "dialogue" : ""}">${escapeHtml(p.text)}</p>`).join("")}
+              ${ch.paragraphs.map((p, pIdx) => `<p class="${p.isDialogue ? "dialogue" : ""}" data-ch="${idx}" data-p="${pIdx}">${escapeHtml(p.text)}</p>`).join("")}
             </div>
           </div>
         `).join("");
@@ -3669,44 +4279,694 @@
         $("chapter-modal").classList.add("open");
       }
 
-      // Offline TTS Read-Aloud (gracefully uses device speechSynthesis if supported)
-      function stopSpeech() {
+      /* =================================================================
+         11B. HYBRID OFFLINE TTS ENGINE + 10 VOICE PROFILES + SLEEP TIMER
+         ================================================================= */
+      const SPEED_OPTIONS = [0.75, 1, 1.25, 1.5];
+
+      const VOICE_PROFILES = [
+        {
+          id: "narrator",
+          name: "Narrator",
+          label: "Narrator (Classic)",
+          desc: "Balanced natural storytelling tone",
+          icon: "🎙",
+          pitch: 1.0,
+          rate: 0.95,
+          prefer: "neutral",
+          sample: "Namaste! KahaniBox mein aapka swagat hai. Chaliye aaj ek shaandar kahani sunte hain."
+        },
+        {
+          id: "ghost",
+          name: "Horror Ghost",
+          label: "Horror Ghost (Bhari & Daraawni)",
+          desc: "Deep slow eerie voice",
+          icon: "👻",
+          pitch: 0.55,
+          rate: 0.80,
+          prefer: "male",
+          sample: "Andheri raat mein... darwaze ke peeche... koi tumhara intezaar kar raha hai."
+        },
+        {
+          id: "dadi",
+          name: "Dadi Maa",
+          label: "Dadi Maa (Pyari & Slow)",
+          desc: "Warm gentle slow storyteller",
+          icon: "👵",
+          pitch: 1.15,
+          rate: 0.82,
+          prefer: "female",
+          sample: "Aao beta, paas baith jao. Aaj dadi tumhein ek bahut pyari si kahani sunayengi."
+        },
+        {
+          id: "comedy",
+          name: "Comedy Buddy",
+          label: "Comedy Buddy (Tez & Funny)",
+          desc: "Energetic upbeat tone",
+          icon: "😄",
+          pitch: 1.25,
+          rate: 1.15,
+          prefer: "male",
+          sample: "Arre bhai suno! Aaj mohalle mein itna bada hangama hua ki sab has-has kar lot-pot ho gaye!"
+        },
+        {
+          id: "hero",
+          name: "Hero",
+          label: "Hero (Damdaar & Bold)",
+          desc: "Strong confident medium-deep voice",
+          icon: "🦸",
+          pitch: 0.75,
+          rate: 0.95,
+          prefer: "male",
+          sample: "Chahe tufaan kitna bhi tez kyun na ho, sachai aur himmat ki jeet hamesha hogi!"
+        },
+        {
+          id: "romantic",
+          name: "Soft Romantic",
+          label: "Soft Romantic (Halki & Meethi)",
+          desc: "Calm soft soothing voice",
+          icon: "💕",
+          pitch: 1.20,
+          rate: 0.88,
+          prefer: "female",
+          sample: "Baarish ki woh shaam, garam chai ke do cup, aur khamoshi mein kahi an-kahi baatein."
+        },
+        {
+          id: "detective",
+          name: "Detective",
+          label: "Detective (Serious & Suspense)",
+          desc: "Crisp focused thriller tone",
+          icon: "🕵",
+          pitch: 0.85,
+          rate: 0.92,
+          prefer: "male",
+          sample: "Darwaza andar se band tha, phir bhi chaabi gayab thi. Iska matlab chor yahin hai."
+        },
+        {
+          id: "kid",
+          name: "Kid / Chintu",
+          label: "Kid / Chintu (Choti & Masoom)",
+          desc: "High playful voice",
+          icon: "🧒",
+          pitch: 1.55,
+          rate: 1.08,
+          prefer: "female",
+          sample: "Ooh wah! Yeh kahani to bahut mast hai! Jaldi-jaldi aage kya hua woh sunao na!"
+        },
+        {
+          id: "rj",
+          name: "Radio RJ",
+          label: "Radio RJ (Smart & Fast)",
+          desc: "Smooth modern host pace",
+          icon: "📻",
+          pitch: 1.05,
+          rate: 1.12,
+          prefer: "neutral",
+          sample: "Hello listeners! Aap sun rahe hain KahaniBox Night Show — seedha aapke dil tak!"
+        },
+        {
+          id: "robot",
+          name: "Robot / Sci-Fi",
+          label: "Robot / Sci-Fi (Future Tone)",
+          desc: "Flat crisp sci-fi style",
+          icon: "🤖",
+          pitch: 0.70,
+          rate: 1.00,
+          prefer: "neutral",
+          sample: "System online. Mission KahaniBox year 2099 active. Preparing audio narration stream."
+        }
+      ];
+
+      function getVoiceProfile(id) {
+        return VOICE_PROFILES.find(v => v.id === id) || VOICE_PROFILES[0];
+      }
+
+      // TTS runtime state
+      let ttsAudioBarOpen = false;
+      let ttsPlaying = false;
+      let ttsPaused = false;
+      let ttsChIdx = 0;
+      let ttsParaIdx = 0;
+      let ttsSessionId = 0;
+      let ttsTestingId = null;
+      let availableWebVoices = [];
+      let availableNativeVoices = [];
+      let sleepTimerMode = "off";       // "off" | "10" | "20" | "30" | "eos"
+      let sleepTimerEndAt = 0;
+      let sleepTimerInterval = null;
+      let activeHighlightEl = null;
+
+      function getNativeTtsPlugin() {
+        try {
+          if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech) {
+            return window.Capacitor.Plugins.TextToSpeech;
+          }
+        } catch {}
+        return null;
+      }
+
+      function isCapacitorNative() {
+        try {
+          return Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform() && getNativeTtsPlugin());
+        } catch {
+          return false;
+        }
+      }
+
+      function loadVoices() {
+        if ("speechSynthesis" in window) {
+          try {
+            availableWebVoices = window.speechSynthesis.getVoices() || [];
+          } catch {
+            availableWebVoices = [];
+          }
+        }
+        const nativePlugin = getNativeTtsPlugin();
+        if (nativePlugin && typeof nativePlugin.getSupportedVoices === "function") {
+          nativePlugin.getSupportedVoices().then(res => {
+            if (res && Array.isArray(res.voices)) {
+              availableNativeVoices = res.voices;
+              updateAudioEngineBadge();
+            }
+          }).catch(() => {});
+        }
+        updateAudioEngineBadge();
+      }
+
+      if ("speechSynthesis" in window) {
+        loadVoices();
+        try { window.speechSynthesis.onvoiceschanged = loadVoices; } catch {}
+      }
+
+      function sortIndianVoices(voices) {
+        const score = (v) => {
+          const lang = String(v.lang || "").toLowerCase();
+          if (lang === "hi-in") return 4;
+          if (lang.startsWith("hi")) return 3;
+          if (lang === "en-in") return 2;
+          if (lang.startsWith("en")) return 1;
+          return 0;
+        };
+        const filtered = voices.filter(v => score(v) > 0);
+        const list = filtered.length > 0 ? filtered : voices.slice();
+        return list.sort((a, b) => score(b) - score(a));
+      }
+
+      function pickMappedSystemVoice(profile, voices) {
+        if (!voices || voices.length === 0) return { voice: null, index: -1, lang: "hi-IN" };
+        const prioritized = sortIndianVoices(voices);
+        const pIdx = Math.max(0, VOICE_PROFILES.findIndex(v => v.id === profile.id));
+        const indianOnly = prioritized.filter(v => /^hi|^en-in/i.test(String(v.lang || "")));
+        const pool = indianOnly.length >= 2 ? indianOnly : prioritized;
+
+        let chosen = pool[pIdx % pool.length];
+        if (pool.length >= 3 && profile.prefer !== "neutral") {
+          const re = profile.prefer === "female"
+            ? /(female|woman|kalpana|heera|lekha|priya|aditi|neerja|swara|aria|zira|samantha|karen|veena)/i
+            : /(male|man|hemant|ravi|madhur|prabhat|rishabh|david|mark|daniel|alex)/i;
+          const matching = pool.filter(v => re.test(String(v.name || "")));
+          if (matching.length > 0) {
+            chosen = matching[pIdx % matching.length];
+          }
+        }
+        const origIndex = voices.indexOf(chosen);
+        const lang = chosen && chosen.lang ? chosen.lang : "en-IN";
+        return { voice: chosen, index: origIndex, lang };
+      }
+
+      function getEngineLabel() {
+        const nativeVoices = sortIndianVoices(availableNativeVoices).filter(v => /^hi|^en-in/i.test(String(v.lang || "")));
+        const webVoices = sortIndianVoices(availableWebVoices).filter(v => /^hi|^en-in/i.test(String(v.lang || "")));
+        if (isCapacitorNative()) {
+          return `Android Native TTS • ${nativeVoices.length || availableNativeVoices.length} voices`;
+        }
+        if ("speechSynthesis" in window) {
+          return `Browser TTS • ${webVoices.length ? webVoices.length + " Indian" : availableWebVoices.length} voices`;
+        }
+        return "TTS Engine unavailable on this device";
+      }
+
+      function updateAudioEngineBadge() {
+        const el = $("settings-tts-engine");
+        if (el) el.textContent = getEngineLabel();
+      }
+
+      function computeEffectiveParams(profile, useStatePitch) {
+        const basePitch = useStatePitch ? state.ttsPitch : profile.pitch;
+        const pitch = Math.min(2.0, Math.max(0.5, Number(basePitch.toFixed(2))));
+        const rate = Math.min(2.0, Math.max(0.5, Number((profile.rate * state.ttsSpeed).toFixed(2))));
+        return { pitch, rate };
+      }
+
+      function clearHighlight() {
+        if (activeHighlightEl) {
+          activeHighlightEl.classList.remove("tts-active");
+          activeHighlightEl = null;
+        }
+      }
+
+      function highlightAndScrollParagraph(chIdx, pIdx) {
+        clearHighlight();
+        const el = $("reader-article").querySelector(`p[data-ch="${chIdx}"][data-p="${pIdx}"]`);
+        if (!el) return;
+        el.classList.add("tts-active");
+        activeHighlightEl = el;
+
+        // Safe relative scroll inside #reader-scroll (never shifts fixed header!)
+        const scroller = $("reader-scroll");
+        const sRect = scroller.getBoundingClientRect();
+        const eRect = el.getBoundingClientRect();
+        const target = scroller.scrollTop + (eRect.top - sRect.top) - Math.max(40, (scroller.clientHeight - 190) * 0.28);
+        scroller.scrollTo({ top: Math.max(0, target), behavior: "smooth" });
+      }
+
+      function updateAudioBarUi() {
+        const bar = $("audio-player-bar");
+        const scroller = $("reader-scroll");
+        const playIcon = $("audio-play-icon");
+        const statusEl = $("audio-status-text");
+        const speedBtn = $("audio-speed-btn");
+        const voiceLabel = $("audio-voice-label");
+        const profile = getVoiceProfile(state.voiceId);
+
+        bar.classList.toggle("open", ttsAudioBarOpen);
+        bar.classList.toggle("playing", ttsPlaying);
+        scroller.classList.toggle("audio-open", ttsAudioBarOpen);
+        document.body.classList.toggle("audio-bar-visible", ttsAudioBarOpen);
+        $("pill-tts-btn").classList.toggle("speaking", ttsPlaying || ttsAudioBarOpen);
+
+        playIcon.innerHTML = ttsPlaying
+          ? `<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>`
+          : `<path d="M8 5v14l11-7z"/>`;
+        $("audio-play-pause-btn").setAttribute("aria-label", ttsPlaying ? "Pause Narration" : "Play Narration");
+
+        speedBtn.textContent = `${state.ttsSpeed}x`;
+        voiceLabel.textContent = `${profile.icon} ${profile.name}`;
+
+        if (currentStory && (ttsPlaying || ttsPaused)) {
+          const chTitle = CHAPTER_TITLES[ttsChIdx] || CHAPTER_TITLES[0];
+          const pTotal = currentStory.chapters[ttsChIdx]?.paragraphs?.length || 1;
+          const prefix = ttsPlaying ? "" : "Paused • ";
+          statusEl.textContent = `${prefix}${chTitle} • Para ${ttsParaIdx + 1}/${pTotal} • ${profile.name}`;
+        } else {
+          statusEl.textContent = `Ready • ${profile.name} (${state.ttsSpeed}x)`;
+        }
+        updateTimerUi();
+      }
+
+      function updateTimerUi() {
+        const btn = $("audio-timer-btn");
+        const lbl = $("audio-timer-label");
+        if (sleepTimerMode === "off") {
+          btn.classList.remove("timer-active");
+          lbl.textContent = "Off";
+        } else if (sleepTimerMode === "eos") {
+          btn.classList.add("timer-active");
+          lbl.textContent = "EOS";
+        } else {
+          btn.classList.add("timer-active");
+          const secsLeft = Math.max(0, Math.ceil((sleepTimerEndAt - Date.now()) / 1000));
+          const m = Math.floor(secsLeft / 60);
+          const s = String(secsLeft % 60).padStart(2, "0");
+          lbl.textContent = `${m}:${s}`;
+        }
+        document.querySelectorAll("[data-timer-opt]").forEach(el => {
+          el.classList.toggle("active", el.dataset.timerOpt === sleepTimerMode);
+        });
+      }
+
+      function clearSleepTimer() {
+        if (sleepTimerInterval) {
+          clearInterval(sleepTimerInterval);
+          sleepTimerInterval = null;
+        }
+        sleepTimerMode = "off";
+        sleepTimerEndAt = 0;
+        updateTimerUi();
+      }
+
+      function setSleepTimer(mode) {
+        if (sleepTimerInterval) {
+          clearInterval(sleepTimerInterval);
+          sleepTimerInterval = null;
+        }
+        sleepTimerMode = mode;
+        if (mode === "off") {
+          sleepTimerEndAt = 0;
+          showToast("Sleep Timer off");
+        } else if (mode === "eos") {
+          sleepTimerEndAt = 0;
+          showToast("Timer: End of Story tak chalega");
+        } else {
+          const mins = Number(mode);
+          sleepTimerEndAt = Date.now() + mins * 60000;
+          sleepTimerInterval = setInterval(() => {
+            if (Date.now() >= sleepTimerEndAt) {
+              clearSleepTimer();
+              if (ttsPlaying) {
+                pauseNarration();
+                showToast("Sleep Timer khatam — Audio paused");
+              }
+            } else {
+              updateTimerUi();
+            }
+          }, 1000);
+          showToast(`Sleep Timer set: ${mins} min`);
+        }
+        updateTimerUi();
+      }
+
+      function cancelUnderlyingEngines() {
         if ("speechSynthesis" in window) {
           try { window.speechSynthesis.cancel(); } catch {}
         }
+        const nativePlugin = getNativeTtsPlugin();
+        if (nativePlugin && typeof nativePlugin.stop === "function") {
+          nativePlugin.stop().catch(() => {});
+        }
+      }
+
+      function speakChunkHybrid(text, profile, opts, onDone, onError) {
+        const useStatePitch = opts.useStatePitch !== false;
+        const { pitch, rate } = computeEffectiveParams(profile, useStatePitch);
+        const session = opts.session;
+        const nativePlugin = getNativeTtsPlugin();
+
+        const runNative = () => {
+          if (!nativePlugin) {
+            onError("Audio reading is not supported on this device");
+            return;
+          }
+          const mapped = pickMappedSystemVoice(profile, availableNativeVoices);
+          const payload = {
+            text,
+            lang: mapped.lang || "hi-IN",
+            rate,
+            pitch,
+            volume: 1.0,
+            category: "ambient"
+          };
+          if (mapped.index >= 0) payload.voice = mapped.index;
+          nativePlugin.speak(payload).then(() => {
+            if (session === ttsSessionId) onDone();
+          }).catch(() => {
+            if (session === ttsSessionId) onError("Android TTS playback unavailable");
+          });
+        };
+
+        const runWeb = () => {
+          if (!("speechSynthesis" in window)) {
+            if (nativePlugin) { runNative(); return; }
+            onError("Audio reading is not supported on this device");
+            return;
+          }
+          try {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            const mapped = pickMappedSystemVoice(profile, availableWebVoices);
+            if (mapped.voice) utter.voice = mapped.voice;
+            utter.lang = mapped.lang || "hi-IN";
+            utter.pitch = pitch;
+            utter.rate = rate;
+
+            let finished = false;
+            utter.onend = () => {
+              if (finished || session !== ttsSessionId) return;
+              finished = true;
+              onDone();
+            };
+            utter.onerror = (ev) => {
+              if (finished || session !== ttsSessionId) return;
+              if (ev && (ev.error === "canceled" || ev.error === "interrupted")) return;
+              finished = true;
+              if (nativePlugin) {
+                runNative();
+              } else {
+                onError("Browser TTS failed — check device voices");
+              }
+            };
+            window.speechSynthesis.speak(utter);
+          } catch {
+            if (nativePlugin) { runNative(); return; }
+            onError("Audio playback unavailable offline");
+          }
+        };
+
+        // Prefer native Android TTS inside Capacitor APK; fallback smoothly both ways
+        if (isCapacitorNative()) {
+          runNative();
+        } else {
+          runWeb();
+        }
+      }
+
+      function stopSpeech(hideBar = false) {
+        ttsSessionId++;
+        ttsTestingId = null;
+        ttsPlaying = false;
+        ttsPaused = false;
+        cancelUnderlyingEngines();
+        clearHighlight();
+        updateVoiceTestingVisuals();
+        if (hideBar) {
+          ttsAudioBarOpen = false;
+          clearSleepTimer();
+        }
         isSpeaking = false;
-        $("pill-tts-btn").classList.remove("speaking");
+        updateAudioBarUi();
+      }
+
+      function pauseNarration() {
+        ttsSessionId++;
+        ttsPlaying = false;
+        ttsPaused = true;
+        isSpeaking = false;
+        cancelUnderlyingEngines();
+        updateAudioBarUi();
+      }
+
+      function playCurrentParagraph() {
+        if (!currentStory) return;
+        const chapter = currentStory.chapters[ttsChIdx];
+        if (!chapter) {
+          // Story finished!
+          const wasEos = sleepTimerMode === "eos";
+          stopSpeech(false);
+          ttsChIdx = 0;
+          ttsParaIdx = 0;
+          if (wasEos) {
+            clearSleepTimer();
+            showToast("Sleep Timer: Kahani poori hui — Audio stopped");
+          } else {
+            showToast("Kahani narration poora ho gaya!");
+          }
+          updateAudioBarUi();
+          return;
+        }
+        const para = chapter.paragraphs[ttsParaIdx];
+        if (!para) {
+          // Auto-Part Switching to next chapter!
+          ttsChIdx++;
+          ttsParaIdx = 0;
+          if (ttsChIdx < currentStory.chapters.length) {
+            showToast(`Switching to ${CHAPTER_TITLES[ttsChIdx]}...`);
+            playCurrentParagraph();
+          } else {
+            playCurrentParagraph(); // triggers end-of-story handler
+          }
+          return;
+        }
+
+        ttsTestingId = null;
+        updateVoiceTestingVisuals();
+        const mySession = ++ttsSessionId;
+        ttsAudioBarOpen = true;
+        ttsPlaying = true;
+        ttsPaused = false;
+        isSpeaking = true;
+        currentChapterIdx = ttsChIdx;
+
+        // Speak chapter heading gently when starting at para 0
+        const textToSpeak = ttsParaIdx === 0 ? `${chapter.title}. ${para.text}` : para.text;
+        highlightAndScrollParagraph(ttsChIdx, ttsParaIdx);
+        updateAudioBarUi();
+
+        const profile = getVoiceProfile(state.voiceId);
+        speakChunkHybrid(
+          textToSpeak,
+          profile,
+          { session: mySession, useStatePitch: true },
+          () => {
+            if (mySession !== ttsSessionId || !ttsPlaying) return;
+            ttsParaIdx++;
+            playCurrentParagraph();
+          },
+          (errMsg) => {
+            if (mySession !== ttsSessionId) return;
+            stopSpeech(false);
+            showToast(errMsg);
+          }
+        );
+      }
+
+      function togglePlayPause() {
+        if (!currentStory) return;
+        if (ttsPlaying) {
+          pauseNarration();
+          showToast("Audio paused");
+        } else {
+          if (!ttsPaused) {
+            ttsChIdx = currentChapterIdx;
+            ttsParaIdx = 0;
+          }
+          playCurrentParagraph();
+        }
       }
 
       function toggleSpeech() {
         if (!currentStory) return;
-        if (isSpeaking) {
-          stopSpeech();
-          showToast("Audio stopped");
+        if (!ttsAudioBarOpen) {
+          ttsAudioBarOpen = true;
+          ttsChIdx = currentChapterIdx;
+          ttsParaIdx = 0;
+          updateAudioBarUi();
+          playCurrentParagraph();
+        } else {
+          togglePlayPause();
+        }
+      }
+
+      function cycleSpeed() {
+        const idx = SPEED_OPTIONS.indexOf(state.ttsSpeed);
+        state.ttsSpeed = SPEED_OPTIONS[(idx + 1) % SPEED_OPTIONS.length];
+        saveState();
+        syncAudioSettingsUi();
+        updateAudioBarUi();
+        showToast(`Speed: ${state.ttsSpeed}x`);
+        if (ttsPlaying) playCurrentParagraph();
+      }
+
+      function selectVoiceProfile(voiceId, shouldToast = true) {
+        const profile = getVoiceProfile(voiceId);
+        state.voiceId = profile.id;
+        state.ttsPitch = profile.pitch;
+        saveState();
+        syncAudioSettingsUi();
+        updateAudioBarUi();
+        if (shouldToast) showToast(`Aawaz: ${profile.name}`);
+        if (ttsPlaying) playCurrentParagraph();
+      }
+
+      function testVoiceProfile(voiceId, e) {
+        if (e) e.stopPropagation();
+        const profile = getVoiceProfile(voiceId);
+        if (ttsTestingId === voiceId) {
+          ttsSessionId++;
+          ttsTestingId = null;
+          cancelUnderlyingEngines();
+          updateVoiceTestingVisuals();
           return;
         }
-        if (!("speechSynthesis" in window)) {
-          showToast("Audio reading is not supported on this device");
-          return;
+        // Pause story narration briefly while testing a voice (keep position!)
+        if (ttsPlaying) {
+          ttsPlaying = false;
+          ttsPaused = true;
+          isSpeaking = false;
+          updateAudioBarUi();
         }
-        try {
-          const textToRead = currentStory.chapters.slice(currentChapterIdx)
-            .map(c => c.title + ". " + c.paragraphs.map(p => p.text).join(" "))
-            .join(" ");
-          const utter = new SpeechSynthesisUtterance(textToRead.slice(0, 4000));
-          utter.lang = "en-IN";
-          utter.rate = 0.96;
-          utter.onend = stopSpeech;
-          utter.onerror = stopSpeech;
-          window.speechSynthesis.cancel();
-          window.speechSynthesis.speak(utter);
-          isSpeaking = true;
-          $("pill-tts-btn").classList.add("speaking");
-          showToast(`Reading ${CHAPTER_TITLES[currentChapterIdx]}...`);
-        } catch {
-          stopSpeech();
-          showToast("Audio playback unavailable offline");
+        cancelUnderlyingEngines();
+        const mySession = ++ttsSessionId;
+        ttsTestingId = voiceId;
+        updateVoiceTestingVisuals();
+        const useStatePitch = (voiceId === state.voiceId && !e);
+        speakChunkHybrid(
+          profile.sample,
+          profile,
+          { session: mySession, useStatePitch },
+          () => {
+            if (mySession === ttsSessionId) {
+              ttsTestingId = null;
+              updateVoiceTestingVisuals();
+            }
+          },
+          (errMsg) => {
+            if (mySession === ttsSessionId) {
+              ttsTestingId = null;
+              updateVoiceTestingVisuals();
+              showToast(errMsg);
+            }
+          }
+        );
+      }
+
+      function updateVoiceTestingVisuals() {
+        document.querySelectorAll("[data-test-voice]").forEach(btn => {
+          const active = btn.dataset.testVoice === ttsTestingId;
+          btn.classList.toggle("testing", active);
+          btn.textContent = active ? "Stop ■" : "Test ▶";
+        });
+      }
+
+      function renderVoiceCardsInto(container) {
+        if (!container) return;
+        container.innerHTML = VOICE_PROFILES.map(v => {
+          const active = v.id === state.voiceId;
+          return `
+            <div class="voice-card ${active ? "active" : ""}" data-select-voice="${v.id}" role="button" tabindex="0">
+              <div class="voice-card-top">
+                <div class="voice-avatar" aria-hidden="true">${v.icon}</div>
+                <button class="voice-test-btn ${ttsTestingId === v.id ? "testing" : ""}" type="button" data-test-voice="${v.id}">
+                  ${ttsTestingId === v.id ? "Stop ■" : "Test ▶"}
+                </button>
+              </div>
+              <div class="voice-name">${escapeHtml(v.label)}</div>
+              <div class="voice-desc">${escapeHtml(v.desc)}</div>
+              <div class="voice-meta">
+                <span>Pitch ${v.pitch.toFixed(2)}</span>
+                <span>Rate ${v.rate.toFixed(2)}x</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll("[data-select-voice]").forEach(card => {
+          card.addEventListener("click", (e) => {
+            if (e.target.closest("[data-test-voice]")) return;
+            selectVoiceProfile(card.dataset.selectVoice, true);
+          });
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectVoiceProfile(card.dataset.selectVoice, true);
+            }
+          });
+        });
+
+        container.querySelectorAll("[data-test-voice]").forEach(btn => {
+          btn.addEventListener("click", (e) => testVoiceProfile(btn.dataset.testVoice, e));
+        });
+      }
+
+      function syncAudioSettingsUi() {
+        const select = $("settings-voice-select");
+        if (select) {
+          if (select.options.length === 0) {
+            select.innerHTML = VOICE_PROFILES.map(v =>
+              `<option value="${v.id}">${v.icon} ${escapeHtml(v.label)}</option>`
+            ).join("");
+          }
+          select.value = state.voiceId;
         }
+        renderVoiceCardsInto($("voice-sheet-grid"));
+        renderVoiceCardsInto($("settings-voice-grid"));
+        document.querySelectorAll("[data-speed-opt]").forEach(btn => {
+          btn.classList.toggle("active", Number(btn.dataset.speedOpt) === state.ttsSpeed);
+        });
+        const pitchSlider = $("settings-pitch-slider");
+        if (pitchSlider) pitchSlider.value = state.ttsPitch;
+        const pitchVal = $("settings-pitch-val");
+        if (pitchVal) pitchVal.textContent = state.ttsPitch.toFixed(2);
+        updateAudioEngineBadge();
       }
 
       /* =================================================================
@@ -3906,6 +5166,76 @@
           applyFontSize(Number(e.target.value));
         });
 
+        // Audio Narration Player Bar Controls
+        $("audio-play-pause-btn").addEventListener("click", togglePlayPause);
+        $("audio-stop-btn").addEventListener("click", () => {
+          stopSpeech(false);
+          ttsChIdx = currentChapterIdx;
+          ttsParaIdx = 0;
+          updateAudioBarUi();
+          showToast("Audio stopped");
+        });
+        $("audio-close-btn").addEventListener("click", () => stopSpeech(true));
+        $("audio-speed-btn").addEventListener("click", cycleSpeed);
+        $("audio-voice-btn").addEventListener("click", () => {
+          syncAudioSettingsUi();
+          $("voice-sheet").classList.add("open");
+        });
+        $("audio-timer-btn").addEventListener("click", () => {
+          updateTimerUi();
+          $("timer-sheet").classList.add("open");
+        });
+
+        // Tap any paragraph while Audio Bar is open to jump narration straight to it
+        $("reader-article").addEventListener("click", (e) => {
+          if (!ttsAudioBarOpen || !currentStory) return;
+          const p = e.target.closest("p[data-ch][data-p]");
+          if (!p) return;
+          ttsChIdx = Number(p.dataset.ch);
+          ttsParaIdx = Number(p.dataset.p);
+          playCurrentParagraph();
+        });
+
+        // Voice Profiles Bottom Sheet
+        $("voice-sheet-close").addEventListener("click", () => $("voice-sheet").classList.remove("open"));
+        $("voice-sheet").addEventListener("click", (e) => {
+          if (e.target === $("voice-sheet")) $("voice-sheet").classList.remove("open");
+        });
+
+        // Sleep Timer Bottom Sheet
+        $("timer-sheet-close").addEventListener("click", () => $("timer-sheet").classList.remove("open"));
+        $("timer-sheet").addEventListener("click", (e) => {
+          if (e.target === $("timer-sheet")) $("timer-sheet").classList.remove("open");
+        });
+        document.querySelectorAll("[data-timer-opt]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            setSleepTimer(btn.dataset.timerOpt);
+            $("timer-sheet").classList.remove("open");
+          });
+        });
+
+        // Settings Audio Controls
+        $("settings-voice-select").addEventListener("change", (e) => {
+          selectVoiceProfile(e.target.value, true);
+        });
+        document.querySelectorAll("[data-speed-opt]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.ttsSpeed = Number(btn.dataset.speedOpt);
+            saveState();
+            syncAudioSettingsUi();
+            updateAudioBarUi();
+            showToast(`Default Speed: ${state.ttsSpeed}x`);
+          });
+        });
+        $("settings-pitch-slider").addEventListener("input", (e) => {
+          state.ttsPitch = Math.min(2.0, Math.max(0.5, Number(e.target.value)));
+          $("settings-pitch-val").textContent = state.ttsPitch.toFixed(2);
+          saveState();
+        });
+        $("settings-test-voice-btn").addEventListener("click", () => {
+          testVoiceProfile(state.voiceId, null);
+        });
+
         // Clear History
         $("btn-clear-history").addEventListener("click", () => {
           openConfirm(
@@ -3925,14 +5255,17 @@
         $("btn-reset-app").addEventListener("click", () => {
           openConfirm(
             "Reset App Data?",
-            "Sabhi Saved bookmarks, Reading history, theme aur font settings default par reset ho jayenge.",
+            "Sabhi Saved bookmarks, Reading history, theme, audio aur font settings default par reset ho jayenge.",
             "Reset Everything",
             () => {
+              stopSpeech(true);
               state = structuredClone(defaultState);
               saveState();
               applyTheme(state.theme);
               applyFontSize(state.fontSize);
               renderSavedFilterChips();
+              syncAudioSettingsUi();
+              updateAudioBarUi();
               updateStats();
               showToast("App data reset successfully");
             }
@@ -3954,9 +5287,10 @@
           if (e.target === $("chapter-modal")) $("chapter-modal").classList.remove("open");
         });
 
-        // Save progress before app/tab closes
+        // Save progress and stop audio before app/tab closes
         window.addEventListener("beforeunload", () => {
           if (activeView === "reader") saveReaderProgress();
+          cancelUnderlyingEngines();
         });
       }
 
@@ -3967,6 +5301,8 @@
       applyFontSize(state.fontSize);
       renderHome();
       renderSavedFilterChips();
+      syncAudioSettingsUi();
+      updateAudioBarUi();
       updateStats();
       initEvents();
     })();

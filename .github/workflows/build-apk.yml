@@ -40,7 +40,7 @@ jobs:
       - name: Initialize Capacitor (KahaniBox / com.kahanibox.app)
         run: |
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor-community/text-to-speech@5
           npx cap init "KahaniBox" "com.kahanibox.app" --web-dir www
 
       - name: Add Android platform and sync web assets
