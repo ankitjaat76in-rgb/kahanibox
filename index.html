@@ -2256,6 +2256,507 @@
       .genre-title { font-size: 13.5px; }
       .featured-card { padding: 8px 11px; }
     }
+    /* =====================================================================
+       UPGRADE: SHAYARI (10K), CHUTKULE (10K), DAILY DOSE (8+) & AUTO MOOD
+       ===================================================================== */
+    .home-inner {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      min-height: 0;
+      height: 100%;
+    }
+
+    .highlight-duo {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .highlight-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 11px;
+      border-radius: 15px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      text-align: left;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.14s ease, border-color 0.16s ease;
+    }
+    .highlight-card:active { transform: scale(0.97); }
+    .highlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--hl-bg);
+      opacity: 0.92;
+      pointer-events: none;
+    }
+    [data-theme="light"] .highlight-card::before { opacity: 0.2; }
+    [data-theme="sepia"] .highlight-card::before { opacity: 0.24; }
+
+    .highlight-card.shayari {
+      --hl-bg: linear-gradient(135deg, rgba(190, 24, 93, 0.72), rgba(76, 29, 149, 0.42), rgba(26, 26, 36, 0.95));
+    }
+    .highlight-card.jokes {
+      --hl-bg: linear-gradient(135deg, rgba(217, 119, 6, 0.76), rgba(194, 65, 12, 0.45), rgba(26, 26, 36, 0.95));
+    }
+
+    .highlight-icon {
+      position: relative;
+      z-index: 1;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    [data-theme="light"] .highlight-icon { background: rgba(255,255,255,0.85); border-color: rgba(0,0,0,0.08); }
+    [data-theme="sepia"] .highlight-icon { background: rgba(251,244,228,0.85); border-color: rgba(88,63,32,0.12); }
+
+    .highlight-meta {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+      flex: 1;
+    }
+    .highlight-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .highlight-sub {
+      font-size: 10px;
+      color: var(--text-sec);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .highlight-count {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(0,0,0,0.34);
+      color: #F4F4F8;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    [data-theme="light"] .highlight-count { background: rgba(255,255,255,0.92); color: #171720; border-color: rgba(0,0,0,0.1); }
+    [data-theme="sepia"] .highlight-count { background: rgba(251,244,228,0.92); color: #3B2D1B; border-color: rgba(88,63,32,0.18); }
+
+    /* Compact Daily Dose Banner */
+    .daily-dose-banner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: linear-gradient(125deg, rgba(15, 118, 110, 0.34), rgba(30, 58, 138, 0.32), var(--card));
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      text-align: left;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.14s ease;
+    }
+    [data-theme="light"] .daily-dose-banner {
+      background: linear-gradient(125deg, rgba(20, 184, 166, 0.14), rgba(59, 130, 246, 0.1), #FFFFFF);
+    }
+    [data-theme="sepia"] .daily-dose-banner {
+      background: linear-gradient(125deg, rgba(15, 118, 110, 0.14), rgba(194, 65, 12, 0.08), #FAF2DF);
+    }
+    .daily-dose-banner:active { transform: scale(0.985); }
+    .dd-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+    .dd-icon {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: rgba(20, 184, 166, 0.2); border: 1px solid rgba(45, 212, 191, 0.32);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px;
+    }
+    .dd-title { font-size: 13px; font-weight: 750; color: var(--text); line-height: 1.15; }
+    .dd-sub { font-size: 10.5px; color: var(--text-sec); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dd-pill {
+      font-size: 10px; font-weight: 750; padding: 4px 9px; border-radius: 99px;
+      background: rgba(45, 212, 191, 0.18); color: #5EEAD4; border: 1px solid rgba(45, 212, 191, 0.35);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    [data-theme="light"] .dd-pill, [data-theme="sepia"] .dd-pill { color: #0F766E; }
+
+    /* Tighter Story Grid so everything shines on 1 mobile screen */
+    .genre-card { min-height: 76px; padding: 9px 10px 8px; }
+    .genre-icon-wrap { width: 33px; height: 33px; }
+    .genre-count-wrap { margin-top: 4px; }
+
+    /* Hub 2x4 Grid Screen (Shayari, Chutkule, Daily Dose) */
+    .hub-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px 14px calc(var(--nav-h) + var(--safe-bottom) + 18px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .hub-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 112px;
+      padding: 13px 12px 11px;
+      border-radius: 17px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      text-align: left;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.14s ease;
+    }
+    .hub-card:active { transform: scale(0.97); }
+    .hub-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--h-bg);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    [data-theme="light"] .hub-card::before { opacity: 0.18; }
+    [data-theme="sepia"] .hub-card::before { opacity: 0.22; }
+    .hub-card-top { position: relative; z-index: 1; display: flex; align-items: center; gap: 9px; }
+    .hub-card-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: rgba(0,0,0,0.24); border: 1px solid rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0;
+    }
+    [data-theme="light"] .hub-card-icon { background: rgba(255,255,255,0.86); border-color: rgba(0,0,0,0.08); }
+    [data-theme="sepia"] .hub-card-icon { background: rgba(251,244,228,0.86); border-color: rgba(88,63,32,0.14); }
+    .hub-card-title { position: relative; z-index: 1; font-size: 14px; font-weight: 780; color: var(--text); line-height: 1.2; margin-top: 8px; }
+    .hub-card-sub { position: relative; z-index: 1; font-size: 11px; color: var(--text-sec); margin-top: 2px; line-height: 1.25; }
+    .hub-card-foot { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin-top: 8px; gap: 6px; }
+    .hub-count-pill {
+      font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 99px;
+      background: rgba(0,0,0,0.34); color: #F4F4F8; border: 1px solid rgba(255,255,255,0.12);
+    }
+    [data-theme="light"] .hub-count-pill { background: rgba(255,255,255,0.92); color: #171720; border-color: rgba(0,0,0,0.1); }
+    [data-theme="sepia"] .hub-count-pill { background: rgba(251,244,228,0.92); color: #3B2D1B; border-color: rgba(88,63,32,0.16); }
+
+    /* Surprise Me Button */
+    .surprise-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 40px;
+      padding: 0 11px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(249,115,22,0.22), rgba(236,72,153,0.18));
+      border: 1px solid rgba(249,115,22,0.35);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 750;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .surprise-btn:active { transform: scale(0.95); }
+
+    /* Content Card (Shayari, Joke, Status, Suvichar, Paheli, Fact, Muhavara, Wish, Ghazal, Kisse) */
+    .content-card {
+      padding: 14px 14px 11px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .content-card.tts-active {
+      background-color: #252538;
+      border-color: var(--accent-2);
+    }
+    [data-theme="light"] .content-card.tts-active { background-color: #E7ECFA; }
+    [data-theme="sepia"] .content-card.tts-active { background-color: #E6D8B8; }
+    .content-card.bookmarked { border-color: rgba(250, 204, 21, 0.34); }
+
+    .content-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .content-card-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .content-card-body {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text);
+      white-space: pre-line;
+      word-break: break-word;
+    }
+    .content-card-body.joke-text {
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+    .content-card-title {
+      font-size: 15.5px;
+      font-weight: 780;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    /* Paheli reveal answer */
+    .paheli-reveal-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .paheli-reveal-btn:active { transform: scale(0.96); }
+    .paheli-answer {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--accent-2-soft);
+      border: 1px solid rgba(20, 184, 166, 0.32);
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .paheli-answer.open {
+      display: block;
+      animation: fadeSlideIn 0.2s ease;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Muhavara meaning & example */
+    .muhavara-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .muhavara-box strong { color: var(--accent); }
+
+    /* Aaj Ka Vichar highlight card */
+    .aaj-vichar-card {
+      padding: 15px 15px 12px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(20, 184, 166, 0.14), var(--card));
+      border: 1px solid rgba(245, 158, 11, 0.36);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 4px;
+    }
+    .aaj-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FBBF24;
+    }
+    [data-theme="light"] .aaj-eyebrow, [data-theme="sepia"] .aaj-eyebrow { color: #B45309; }
+
+    /* 5-Button Action Row on every Shayari/Joke/Daily Dose card */
+    .card-actions {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .card-act-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 2px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text-sec);
+      font-size: 9.5px;
+      font-weight: 650;
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .card-act-btn:active { transform: scale(0.93); background: var(--card-hover); }
+    .card-act-btn.saved { color: var(--bookmark-active); border-color: rgba(250,204,21,0.38); }
+    .card-act-btn.whatsapp { color: #4ADE80; }
+    [data-theme="light"] .card-act-btn.whatsapp, [data-theme="sepia"] .card-act-btn.whatsapp { color: #15803D; }
+    .card-act-btn.speaking { color: var(--accent-2); border-color: rgba(20,184,166,0.45); background: var(--accent-2-soft); }
+
+    /* Auto Mood Badge Pill */
+    .mood-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(20, 184, 166, 0.15);
+      border: 1px solid rgba(45, 212, 191, 0.34);
+      color: #5EEAD4;
+      white-space: nowrap;
+    }
+    [data-theme="light"] .mood-pill, [data-theme="sepia"] .mood-pill { color: #0F766E; }
+
+    /* Toggle Switches for Auto Mood Voice & Ambient Sound */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .toggle-row:last-of-type { border-bottom: none; }
+    .toggle-info-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .toggle-info-sub { font-size: 11px; color: var(--text-sec); margin-top: 1px; }
+    .kb-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      transition: background 0.18s ease;
+      flex-shrink: 0;
+    }
+    .kb-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      transition: transform 0.18s ease;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    .kb-switch.on { background: var(--accent-2); }
+    .kb-switch.on::after { transform: translateX(20px); }
+
+    /* Saved Section Primary Tabs */
+    .saved-type-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      padding: 8px 16px 2px;
+      flex-shrink: 0;
+    }
+    .saved-type-btn {
+      padding: 7px 4px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sec);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .saved-type-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    /* Compact Mood Audio Pill when playing Shayari/Joke/Daily Dose */
+    .mini-mood-player {
+      position: absolute;
+      left: 50%;
+      bottom: calc(var(--nav-h) + var(--safe-bottom) + 10px);
+      width: calc(100% - 24px);
+      max-width: 500px;
+      transform: translateX(-50%) translateY(16px);
+      padding: 9px 12px;
+      border-radius: 16px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-float);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      z-index: 28;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .mini-mood-player.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .mini-mood-meta { min-width: 0; flex: 1; }
+    .mini-mood-title { font-size: 12px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-mood-sub { font-size: 10.5px; color: var(--accent-2); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    [data-theme="light"] .mini-mood-sub, [data-theme="sepia"] .mini-mood-sub { color: #0F766E; }
+    body.mini-player-visible .toast { bottom: calc(var(--nav-h) + var(--safe-bottom) + 74px); }
+
+    /* Share Card Modal Preview */
+    .share-preview-img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      display: block;
+      margin: 10px 0 14px;
+    }
+
+    @media (max-height: 740px) {
+      .highlight-card { padding: 8px 9px; }
+      .daily-dose-banner { padding: 7px 10px; }
+      .genre-card { min-height: 68px; padding: 7px 8px; }
+      .featured-card { padding: 7px 10px; }
+    }
   </style>
 </head>
 <body>
@@ -2283,24 +2784,68 @@
         </header>
 
         <div class="chip-row">
-          <span class="stat-pill fire">10,000 Stories</span>
-          <span class="stat-pill teal">10K+ Offline Stories</span>
+          <span class="stat-pill fire">49,000+ Offline Items</span>
+          <span class="stat-pill teal">10K Stories • 10K Shayari • 10K Jokes</span>
         </div>
 
         <div class="search-box">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input id="home-search-input" type="search" inputmode="search" placeholder="Apni manpasand kahani khojein (#1 - 10,000)..." autocomplete="off" />
+          <input id="home-search-input" type="search" inputmode="search" placeholder="Khojein Kahani, #S42, #J12, #Q5, #P8..." autocomplete="off" />
           <button class="search-clear-btn" id="home-search-clear" type="button" aria-label="Clear search">✕</button>
         </div>
 
         <!-- Global Search Results (shown when typing in home search bar) -->
         <div class="home-search-results" id="home-search-results"></div>
 
-        <!-- Default Home 2x4 Grid Body -->
-        <div class="home-default-body" id="home-default-body" style="display:flex;flex-direction:column;gap:9px;flex:1;">
+        <!-- Default Home Body -->
+        <div class="home-default-body" id="home-default-body" style="display:flex;flex-direction:column;gap:8px;flex:1;">
+          <!-- 2-Card Highlight Row: Shayari (10K) & Chutkule (10K) -->
+          <div class="highlight-duo">
+            <button class="highlight-card shayari" id="open-shayari-hub" type="button">
+              <div class="highlight-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8.1a3.8 3.8 0 0 1 7 2.7C19 15.6 12 20 12 20z" fill="#F472B6" fill-opacity="0.35" stroke="#F472B6" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M16.5 4.5l3 3-5.5 5.5H11v-3l5.5-5.5z" fill="#FDE68A" stroke="#FBBF24" stroke-width="1.2" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="highlight-meta">
+                <div class="highlight-title">Shayari</div>
+                <div class="highlight-sub">Dil Ki Baat &amp; Alfaz</div>
+                <span class="highlight-count">10,000</span>
+              </div>
+            </button>
+
+            <button class="highlight-card jokes" id="open-jokes-hub" type="button">
+              <div class="highlight-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="9" fill="#FBBF24" fill-opacity="0.28" stroke="#FBBF24" stroke-width="1.8"/>
+                  <path d="M8.2 9.5c.6-.9 1.6-.9 2.2 0M13.6 9.5c.6-.9 1.6-.9 2.2 0" stroke="#FEF08A" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M7.6 13.8c1 2.5 2.5 3.6 4.4 3.6s3.4-1.1 4.4-3.6H7.6z" fill="#FBBF24"/>
+                </svg>
+              </div>
+              <div class="highlight-meta">
+                <div class="highlight-title">Chutkule</div>
+                <div class="highlight-sub">Hasna Mana Hai</div>
+                <span class="highlight-count">10,000</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Compact Daily Dose (8+) Banner -->
+          <button class="daily-dose-banner" id="open-dailydose-hub" type="button">
+            <div class="dd-left">
+              <div class="dd-icon" aria-hidden="true">✨</div>
+              <div style="min-width:0;flex:1;">
+                <div class="dd-title">Daily Dose (8+ Sections)</div>
+                <div class="dd-sub">Status, Suvichar, Paheliyan, Facts, Muhavare, Wishes, Ghazal &amp; Kisse</div>
+              </div>
+            </div>
+            <span class="dd-pill">19,000+ →</span>
+          </button>
+
           <div class="home-section-head">
-            <div class="home-section-title">Namaste! Kya padhna chahenge?</div>
-            <div class="home-section-sub">10,000 Kahaniyan • 15+ Min Read Each</div>
+            <div class="home-section-title">Kahaniyan (10,000 Stories)</div>
+            <div class="home-section-sub">8 Genres • 15+ Min Read Each • Audio Narration</div>
           </div>
 
           <div class="genre-grid" id="genre-grid"></div>
@@ -2381,6 +2926,7 @@
           <div class="audio-status-wrap">
             <div class="audio-eq" aria-hidden="true"><span></span><span></span><span></span></div>
             <div class="audio-status-text" id="audio-status-text">Ready • Tap Play to listen</div>
+            <span class="mood-pill" id="reader-mood-pill" style="display:none;flex-shrink:0;">Mood: Auto</span>
           </div>
           <button class="audio-close-mini" id="audio-close-btn" type="button" aria-label="Hide Audio Bar">✕</button>
         </div>
@@ -2420,6 +2966,59 @@
     </section>
 
     <!-- =================================================================
+         VIEW 3B: HUB SCREEN (2x4 Grid for Shayari, Chutkule, Daily Dose)
+         ================================================================= -->
+    <section class="view" id="view-hub" aria-label="Category Hub">
+      <header class="topbar">
+        <button class="icon-btn" id="hub-back-btn" type="button" aria-label="Back to Home">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="topbar-title-wrap">
+          <div class="topbar-badge" id="hub-header-icon"></div>
+          <h2 class="topbar-title" id="hub-title">Shayari (10,000)</h2>
+        </div>
+      </header>
+      <div class="hub-scroll">
+        <div style="font-size:12.5px;color:var(--text-sec);line-height:1.4;" id="hub-subtitle">8 Categories • 1,250 unique items each • 100% offline</div>
+        <div class="hub-grid" id="hub-grid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VIEW 3C: CONTENT LIST SCREEN (Shayari, Chutkule & Daily Dose Items)
+         ================================================================= -->
+    <section class="view" id="view-content-list" aria-label="Content List">
+      <header class="topbar">
+        <button class="icon-btn" id="clist-back-btn" type="button" aria-label="Back">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="topbar-title-wrap">
+          <div class="topbar-badge" id="clist-icon"></div>
+          <h2 class="topbar-title" id="clist-title">Love / Ishq</h2>
+        </div>
+        <span class="mood-pill" id="clist-mood-pill" style="font-size:10px;">Mood</span>
+      </header>
+
+      <div class="list-controls" style="flex-wrap:wrap;gap:7px;">
+        <div class="search-box" style="min-width:140px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input id="clist-search-input" type="search" placeholder="Search ya #ID..." autocomplete="off" />
+        </div>
+        <form class="jump-box" id="clist-jump-form">
+          <input id="clist-jump-input" type="number" min="1" max="10000" inputmode="numeric" placeholder="#ID" aria-label="Jump to item ID" style="width:58px;" />
+          <button class="jump-go-btn" type="submit">Go</button>
+        </form>
+        <button class="surprise-btn" id="clist-surprise-btn" type="button" title="Random Item">🎲 Surprise</button>
+      </div>
+
+      <div class="filter-chips" id="clist-sub-chips" style="display:none;"></div>
+
+      <div class="view-scroll" id="clist-scroll">
+        <div class="story-list" id="clist-container"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
          VIEW 4: HISTORY SCREEN
          ================================================================= -->
     <section class="view" id="view-history" aria-label="Reading History">
@@ -2438,17 +3037,23 @@
     <!-- =================================================================
          VIEW 5: SAVED / BOOKMARKS SCREEN
          ================================================================= -->
-    <section class="view" id="view-saved" aria-label="Saved Stories">
-      <header class="tab-header">
+    <section class="view" id="view-saved" aria-label="Saved Items">
+      <header class="tab-header" style="padding-bottom:6px;">
         <div class="tab-header-row">
-          <h2 class="tab-title">Saved Stories <span class="count-badge" id="saved-count-badge">0 stories</span></h2>
+          <h2 class="tab-title">Saved <span class="count-badge" id="saved-count-badge">0 saved</span></h2>
         </div>
-        <p class="tab-subtitle">KahaniBox • Aapki Pasandida Kahaniyan</p>
-        <div class="search-box" style="margin-top:10px;height:40px;">
+        <p class="tab-subtitle">KahaniBox • Aapka Offline Pasandida Collection</p>
+        <div class="search-box" style="margin-top:9px;height:38px;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input id="saved-search-input" type="search" placeholder="Search saved stories..." autocomplete="off" />
+          <input id="saved-search-input" type="search" placeholder="Search saved collection..." autocomplete="off" />
         </div>
       </header>
+      <div class="saved-type-tabs" id="saved-type-tabs" role="tablist" aria-label="Saved Content Type">
+        <button class="saved-type-btn active" type="button" data-stype="story">Kahaniyan</button>
+        <button class="saved-type-btn" type="button" data-stype="shayari">Shayari</button>
+        <button class="saved-type-btn" type="button" data-stype="joke">Chutkule</button>
+        <button class="saved-type-btn" type="button" data-stype="daily">Daily Dose</button>
+      </div>
       <div class="filter-chips" id="saved-filter-chips"></div>
       <div class="view-scroll" id="saved-scroll">
         <div class="story-list" id="saved-list-container"></div>
@@ -2496,6 +3101,32 @@
           <div class="settings-card">
             <h3 class="settings-group-title">Audio Narration (Offline TTS)</h3>
             <div class="audio-engine-badge" id="settings-tts-engine">Detecting TTS engine...</div>
+
+            <!-- Auto Mood-Sync Controls -->
+            <div style="margin-bottom:14px;padding:6px 12px;border-radius:14px;background:var(--input-bg);border:1px solid var(--border);">
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-info-title">Auto Mood Voice</div>
+                  <div class="toggle-info-sub">Category ke hisaab se voice pitch &amp; speed auto-set</div>
+                </div>
+                <button class="kb-switch on" id="toggle-auto-mood-voice" type="button" role="switch" aria-checked="true" aria-label="Auto Mood Voice"></button>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-info-title">Background Mood Sound</div>
+                  <div class="toggle-info-sub">Offline ambient sound (Web Audio API, no MP3)</div>
+                </div>
+                <button class="kb-switch on" id="toggle-ambient-sound" type="button" role="switch" aria-checked="true" aria-label="Background Mood Sound"></button>
+              </div>
+              <div style="padding:8px 0 6px;">
+                <span class="settings-label" style="margin-bottom:6px;">Ambient Sound Volume (<span id="settings-ambient-vol-val">15%</span>)</span>
+                <div class="font-slider-row">
+                  <span style="font-size:11px;color:var(--text-muted);">5%</span>
+                  <input class="kb-slider" id="settings-ambient-vol-slider" type="range" min="5" max="45" step="5" value="15" aria-label="Ambient sound volume" />
+                  <span style="font-size:11px;color:var(--text-muted);">45%</span>
+                </div>
+              </div>
+            </div>
 
             <span class="settings-label">Default Aawaz (10 Voice Profiles)</span>
             <select class="voice-select-dropdown" id="settings-voice-select" aria-label="Select Voice Profile"></select>
@@ -2653,7 +3284,11 @@
         <h3 class="sheet-title">Aawaz Chunein (10 Voices)</h3>
         <button class="icon-btn" id="voice-sheet-close" type="button" aria-label="Close">✕</button>
       </div>
-      <p class="sheet-sub" id="voice-sheet-sub">Har card par "Test ▶" daba kar aawaz sunein — pasandida aawaz auto-save ho jayegi.</p>
+      <p class="sheet-sub" id="voice-sheet-sub">Har card par "Test ▶" daba kar aawaz sunein — manual voice chunne par wahi priority paayegi.</p>
+      <div style="display:flex;gap:8px;margin-bottom:10px;flex-shrink:0;">
+        <button class="audio-chip-btn" id="sheet-auto-mood-btn" type="button" style="flex:1;justify-content:center;">✨ Auto Mood: ON</button>
+        <button class="audio-chip-btn" id="sheet-ambient-btn" type="button" style="flex:1;justify-content:center;">🎵 Ambient: ON</button>
+      </div>
       <div class="sheet-scroll">
         <div class="voice-grid" id="voice-sheet-grid"></div>
       </div>
@@ -2677,6 +3312,34 @@
         <button class="timer-chip full" type="button" data-timer-opt="eos">End of Story (Part 5 tak)</button>
       </div>
     </div>
+  </div>
+
+  <!-- Share Card (HTML5 Canvas Image) Modal -->
+  <div class="modal-backdrop" id="share-card-modal" role="dialog" aria-modal="true" aria-label="Share Card Image">
+    <div class="modal-box" style="max-width:360px;">
+      <h3 class="modal-title">Share Card Image</h3>
+      <p class="modal-desc" style="margin-bottom:4px;">Stylish offline HD card image taiyaar hai:</p>
+      <img class="share-preview-img" id="share-preview-img" alt="KahaniBox Share Card" />
+      <div class="modal-actions" style="justify-content:space-between;">
+        <button class="btn-secondary" id="share-card-close" type="button">Close</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-secondary" id="share-card-download" type="button">Download</button>
+          <button class="btn-primary" id="share-card-native" type="button">Share</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Mini Mood Audio Player (for Shayari, Chutkule & Daily Dose) -->
+  <div class="mini-mood-player" id="mini-mood-player" role="region" aria-label="Quick Audio Player">
+    <div class="audio-eq" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="mini-mood-meta">
+      <div class="mini-mood-title" id="mini-mood-title">Playing...</div>
+      <div class="mini-mood-sub" id="mini-mood-sub">Mood: Auto</div>
+    </div>
+    <button class="audio-icon-btn" id="mini-mood-stop" type="button" aria-label="Stop Quick Audio">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+    </button>
   </div>
 
   <!-- Toast -->
@@ -3686,7 +4349,11 @@
         voiceId: "narrator",
         ttsSpeed: 1,
         ttsPitch: 1.0,
+        autoMoodVoice: true,
+        ambientSound: true,
+        ambientVolume: 15,
         bookmarks: [],      // array of storyIds (newest first)
+        savedItems: [],     // array of { key, type, catId, id, savedAt }
         history: {}         // { [storyId]: { progress: 0-100, scrollTop, chapterIdx, updatedAt, readTime } }
       };
 
@@ -3700,13 +4367,18 @@
           const validSpeeds = [0.75, 1, 1.25, 1.5];
           const parsedSpeed = Number(parsed.ttsSpeed);
           const parsedPitch = Number(parsed.ttsPitch);
+          const parsedVol = Number(parsed.ambientVolume);
           return {
             theme: ["dark", "light", "sepia"].includes(parsed.theme) ? parsed.theme : "dark",
             fontSize: Math.min(24, Math.max(14, Number(parsed.fontSize) || 17)),
             voiceId: typeof parsed.voiceId === "string" && parsed.voiceId ? parsed.voiceId : "narrator",
             ttsSpeed: validSpeeds.includes(parsedSpeed) ? parsedSpeed : 1,
             ttsPitch: Number.isFinite(parsedPitch) ? Math.min(2.0, Math.max(0.5, parsedPitch)) : 1.0,
+            autoMoodVoice: typeof parsed.autoMoodVoice === "boolean" ? parsed.autoMoodVoice : true,
+            ambientSound: typeof parsed.ambientSound === "boolean" ? parsed.ambientSound : true,
+            ambientVolume: Number.isFinite(parsedVol) ? Math.min(45, Math.max(5, parsedVol)) : 15,
             bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks.filter(n => n >= 1 && n <= TOTAL_STORIES) : [],
+            savedItems: Array.isArray(parsed.savedItems) ? parsed.savedItems.filter(x => x && x.key && x.type) : [],
             history: parsed.history && typeof parsed.history === "object" ? parsed.history : {}
           };
         } catch {
@@ -3731,6 +4403,8 @@
         home: $("view-home"),
         list: $("view-list"),
         reader: $("view-reader"),
+        hub: $("view-hub"),
+        clist: $("view-content-list"),
         history: $("view-history"),
         saved: $("view-saved"),
         settings: $("view-settings")
@@ -3881,7 +4555,7 @@
         bottomNav.classList.toggle("hidden", viewName === "reader");
 
         // Highlight active tab
-        const navKey = viewName === "list" ? "home" : viewName;
+        const navKey = (viewName === "list" || viewName === "hub" || viewName === "clist") ? "home" : viewName;
         document.querySelectorAll(".nav-btn").forEach(btn => {
           btn.classList.toggle("active", btn.dataset.nav === navKey);
         });
@@ -3892,6 +4566,7 @@
           updateStats();
           syncAudioSettingsUi();
         }
+        if (window.KBMood && viewName === "reader") window.KBMood.stopQuickAudio();
       }
 
       /* =================================================================
@@ -3998,6 +4673,9 @@
 
         clearTimeout(homeSearchTimer);
         homeSearchTimer = setTimeout(() => {
+          if (window.KBMega && window.KBMega.handleHomePrefixSearch(q, resBox)) {
+            return;
+          }
           const numMatch = q.match(/^#?(\d+)$/);
           if (numMatch) {
             const id = Number(numMatch[1]);
@@ -4222,7 +4900,7 @@
       }
 
       function saveReaderProgress() {
-        if (!currentStory) return;
+        if (!currentStory || currentStory.isCustomKissa) return;
         const { pct, scrollTop, chIdx } = computeReaderProgress();
         state.history[currentStory.id] = {
           progress: Math.max(pct, state.history[currentStory.id]?.progress === 100 ? 100 : pct),
@@ -4726,8 +5404,11 @@
         ttsPlaying = false;
         ttsPaused = false;
         cancelUnderlyingEngines();
+        if (window.KBMood) window.KBMood.stopAmbient();
         clearHighlight();
         updateVoiceTestingVisuals();
+        const mp = $("reader-mood-pill");
+        if (mp && hideBar) mp.style.display = "none";
         if (hideBar) {
           ttsAudioBarOpen = false;
           clearSleepTimer();
@@ -4742,6 +5423,7 @@
         ttsPaused = true;
         isSpeaking = false;
         cancelUnderlyingEngines();
+        if (window.KBMood) window.KBMood.stopAmbient();
         updateAudioBarUi();
       }
 
@@ -4786,16 +5468,37 @@
         isSpeaking = true;
         currentChapterIdx = ttsChIdx;
 
+        // Auto Mood-Sync resolution for this story genre (or Kisse short story!)
+        const moodKey = currentStory.moodKey || currentStory.genreId || "moral";
+        const moodInfo = window.KBMood ? window.KBMood.getMood(moodKey) : null;
+        const useAuto = Boolean(state.autoMoodVoice && moodInfo);
+        const profile = useAuto ? {
+          ...getVoiceProfile(moodInfo.voiceId),
+          pitch: moodInfo.pitch,
+          rate: moodInfo.rate
+        } : getVoiceProfile(state.voiceId);
+
+        const mp = $("reader-mood-pill");
+        if (mp && moodInfo) {
+          mp.textContent = `${useAuto ? "Mood:" : "Manual:"} ${moodInfo.label}`;
+          mp.style.display = "inline-flex";
+        }
+        if (window.KBMood && moodInfo && state.ambientSound) {
+          window.KBMood.startAmbient(moodInfo.ambient);
+        }
+
         // Speak chapter heading gently when starting at para 0
         const textToSpeak = ttsParaIdx === 0 ? `${chapter.title}. ${para.text}` : para.text;
         highlightAndScrollParagraph(ttsChIdx, ttsParaIdx);
         updateAudioBarUi();
+        if (useAuto && moodInfo) {
+          $("audio-voice-label").textContent = `${profile.icon} ${profile.name}`;
+        }
 
-        const profile = getVoiceProfile(state.voiceId);
         speakChunkHybrid(
           textToSpeak,
           profile,
-          { session: mySession, useStatePitch: true },
+          { session: mySession, useStatePitch: !useAuto },
           () => {
             if (mySession !== ttsSessionId || !ttsPlaying) return;
             ttsParaIdx++;
@@ -4850,10 +5553,13 @@
         const profile = getVoiceProfile(voiceId);
         state.voiceId = profile.id;
         state.ttsPitch = profile.pitch;
+        // Manual voice selection takes priority over Auto Mood Voice
+        state.autoMoodVoice = false;
         saveState();
         syncAudioSettingsUi();
+        if (window.KBMood) window.KBMood.syncMoodControlsUi();
         updateAudioBarUi();
-        if (shouldToast) showToast(`Aawaz: ${profile.name}`);
+        if (shouldToast) showToast(`Manual Voice Lock: ${profile.name}`);
         if (ttsPlaying) playCurrentParagraph();
       }
 
@@ -5049,6 +5755,10 @@
       }
 
       function renderSavedList() {
+        if (window.KBMega && window.KBMega.getSavedTabType() !== "story") {
+          window.KBMega.renderSavedTab();
+          return;
+        }
         const container = $("saved-list-container");
         const q = $("saved-search-input").value.trim().toLowerCase();
         const totalSaved = state.bookmarks.length;
@@ -5080,7 +5790,7 @@
          14. SETTINGS & STATS
          ================================================================= */
       function updateStats() {
-        $("stat-saved-count").textContent = state.bookmarks.length;
+        $("stat-saved-count").textContent = state.bookmarks.length + (state.savedItems ? state.savedItems.length : 0);
         $("stat-history-count").textContent = Object.keys(state.history).length;
       }
 
@@ -5119,8 +5829,22 @@
 
         // Reader Controls
         $("reader-back-btn").addEventListener("click", () => switchView(previousViewBeforeReader || "home"));
-        $("reader-top-bookmark").addEventListener("click", () => currentStory && toggleBookmark(currentStory.id));
-        $("pill-bookmark").addEventListener("click", () => currentStory && toggleBookmark(currentStory.id));
+        $("reader-top-bookmark").addEventListener("click", () => {
+          if (!currentStory) return;
+          if (currentStory.isCustomKissa && window.KBMega) {
+            const saved = window.KBMega.toggleSavedItem(currentStory.savedKey, "daily", "kisse", currentStory.id);
+            ["reader-top-bookmark", "pill-bookmark"].forEach(id => {
+              const el = $(id);
+              el.classList.toggle("saved", saved);
+              el.style.color = saved ? "var(--bookmark-active)" : "";
+              const p = el.querySelector("path");
+              if (p) p.setAttribute("fill", saved ? "currentColor" : "none");
+            });
+            return;
+          }
+          toggleBookmark(currentStory.id);
+        });
+        $("pill-bookmark").addEventListener("click", () => $("reader-top-bookmark").click());
         $("pill-font-dec").addEventListener("click", () => {
           applyFontSize(state.fontSize - 1);
           showToast(`Font size: ${state.fontSize}px`);
@@ -5131,6 +5855,11 @@
         });
         $("pill-next-story").addEventListener("click", () => {
           if (!currentStory) return;
+          if (currentStory.isCustomKissa && window.KBMega) {
+            const nextK = currentStory.id < 1500 ? currentStory.id + 1 : 1;
+            window.KBMega.openKisseReader(nextK, previousViewBeforeReader);
+            return;
+          }
           const nextId = currentStory.id < TOTAL_STORIES ? currentStory.id + 1 : 1;
           openStory(nextId, previousViewBeforeReader);
         });
@@ -5295,6 +6024,99 @@
       }
 
       /* =================================================================
+         15B. CORE BRIDGE FOR MEGA-UPGRADE MODULE (Shayari, Jokes, Daily Dose, Mood)
+         ================================================================= */
+      window.KB = {
+        getState: () => state,
+        saveState,
+        showToast,
+        escapeHtml,
+        switchView,
+        createRng,
+        pick,
+        getVoiceProfile,
+        speakChunkHybrid: (text, profile, opts, onDone, onError) => speakChunkHybrid(text, profile, opts, onDone, onError),
+        cancelUnderlyingEngines,
+        bumpTtsSession: () => ++ttsSessionId,
+        getTtsSession: () => ttsSessionId,
+        stopStorySpeech: (hideBar) => stopSpeech(hideBar),
+        syncAudioSettingsUi,
+        updateAudioBarUi,
+        updateStats,
+        renderSavedList: () => renderSavedList(),
+        renderSavedFilterChips: () => renderSavedFilterChips(),
+        openCustomStory: (storyObj, originView) => {
+          if (originView) previousViewBeforeReader = originView;
+          stopSpeech(false);
+          stopAutoSave();
+          ttsChIdx = 0;
+          ttsParaIdx = 0;
+          currentStory = storyObj;
+          currentChapterIdx = 0;
+          const accent = storyObj.accent || "#F59E0B";
+          $("reader-topbar").style.setProperty("--reader-accent", accent);
+          $("reader-article").style.setProperty("--reader-accent", accent);
+          const chaptersHtml = storyObj.chapters.map((ch, idx) => `
+            <div class="chapter-block" data-chapter-idx="${idx}" id="chapter-${idx}">
+              <h3 class="chapter-heading">${escapeHtml(ch.title)}</h3>
+              <div class="reader-body">
+                ${ch.paragraphs.map((p, pIdx) => `<p class="${p.isDialogue ? "dialogue" : ""}" data-ch="${idx}" data-p="${pIdx}">${escapeHtml(p.text)}</p>`).join("")}
+              </div>
+            </div>
+          `).join("");
+          $("reader-article").innerHTML = `
+            <div class="reader-header">
+              <span class="reader-genre-pill" style="background:${accent}26;color:${accent};border-color:${accent}55;">
+                ${escapeHtml(storyObj.badgeLabel || "Jeevan Ka Kissa")}
+              </span>
+              <h2 class="reader-title">${escapeHtml(storyObj.title)} <span style="opacity:0.65;font-weight:600;font-size:0.75em;">(${escapeHtml(storyObj.codeId || "")})</span></h2>
+              <div class="reader-meta-row">
+                <span class="tag-pill">${storyObj.readTime || 3} min read</span>
+                <span class="tag-pill">${escapeHtml(storyObj.subTag || "Short Lesson")}</span>
+              </div>
+            </div>
+            ${chaptersHtml}
+            <div class="story-end-card">
+              <div class="story-end-title">Seekh Samapt (${escapeHtml(storyObj.codeId || "")})</div>
+              <div class="story-end-sub">${escapeHtml(storyObj.moralLine || "Chhoti kahaniyan, gehri seekh.")}</div>
+              <div class="story-end-actions">
+                <button class="btn-secondary" id="custom-end-back" type="button">← Back</button>
+                <button class="btn-primary" id="custom-end-share" type="button">Share Card</button>
+              </div>
+            </div>
+          `;
+          $("custom-end-back").onclick = () => switchView(previousViewBeforeReader || "clist");
+          $("custom-end-share").onclick = () => {
+            if (window.KBMega) {
+              window.KBMega.openShareCard({
+                codeId: storyObj.codeId,
+                category: storyObj.badgeLabel || "Jeevan Ka Kissa",
+                text: storyObj.title + "\n\n" + (storyObj.moralLine || storyObj.chapters[0].paragraphs[0].text.slice(0, 180)),
+                accent
+              });
+            }
+          };
+          const savedItemKey = storyObj.savedKey;
+          const isSv = savedItemKey ? state.savedItems.some(x => x.key === savedItemKey) : false;
+          ["reader-top-bookmark", "pill-bookmark"].forEach(id => {
+            const el = $(id);
+            el.classList.toggle("saved", isSv);
+            el.style.color = isSv ? "var(--bookmark-active)" : "";
+            const p = el.querySelector("path");
+            if (p) p.setAttribute("fill", isSv ? "currentColor" : "none");
+          });
+          switchView("reader");
+          requestAnimationFrame(() => {
+            $("reader-scroll").scrollTop = 0;
+            updateReaderProgressUi();
+          });
+        },
+        getCurrentStory: () => currentStory,
+        getActiveView: () => activeView,
+        setMoodControlsHook: (fn) => { window.KBMoodSyncFn = fn; }
+      };
+
+      /* =================================================================
          16. BOOT
          ================================================================= */
       applyTheme(state.theme);
@@ -5305,6 +6127,1517 @@
       updateAudioBarUi();
       updateStats();
       initEvents();
+    })();
+  </script>
+
+  <script id="kahanibox-mega-upgrade">
+    (() => {
+      "use strict";
+      const KB = window.KB;
+      if (!KB) return;
+      const $ = (id) => document.getElementById(id);
+      const esc = KB.escapeHtml;
+
+      /* =================================================================
+         A. WEB AUDIO API AMBIENT MOOD SYNTHESIZER (100% Offline, No MP3s)
+         ================================================================= */
+      let audioCtx = null;
+      let ambientNodes = [];
+      let ambientGain = null;
+      let ambientInterval = null;
+      let currentAmbientType = null;
+
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === "suspended") {
+          try { audioCtx.resume(); } catch {}
+        }
+        return audioCtx;
+      }
+
+      function createNoiseBuffer(ctx, durationSec) {
+        const len = Math.floor(ctx.sampleRate * durationSec);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          last = (last + 0.03 * white) / 1.03;
+          data[i] = last * 2.5;
+        }
+        return buf;
+      }
+
+      function stopAmbient() {
+        if (ambientInterval) {
+          clearInterval(ambientInterval);
+          ambientInterval = null;
+        }
+        if (ambientNodes.length) {
+          ambientNodes.forEach(n => {
+            try { if (typeof n.stop === "function") n.stop(); } catch {}
+            try { n.disconnect(); } catch {}
+          });
+          ambientNodes = [];
+        }
+        ambientGain = null;
+        currentAmbientType = null;
+      }
+
+      function updateAmbientVolume() {
+        const st = KB.getState();
+        if (ambientGain && audioCtx) {
+          const target = st.ambientSound ? (st.ambientVolume / 100) * 0.28 : 0;
+          ambientGain.gain.setTargetAtTime(target, audioCtx.currentTime, 0.12);
+        }
+      }
+
+      function startAmbient(type) {
+        const st = KB.getState();
+        if (!st.ambientSound || !type || type === "none") {
+          stopAmbient();
+          return;
+        }
+        if (currentAmbientType === type && ambientGain) {
+          updateAmbientVolume();
+          return;
+        }
+        stopAmbient();
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+
+        const master = ctx.createGain();
+        master.gain.value = (st.ambientVolume / 100) * 0.28;
+        master.connect(ctx.destination);
+        ambientGain = master;
+        currentAmbientType = type;
+
+        const addOsc = (freq, oscType, vol) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = oscType;
+          o.frequency.value = freq;
+          g.gain.value = vol;
+          o.connect(g);
+          g.connect(master);
+          o.start();
+          ambientNodes.push(o, g);
+          return o;
+        };
+
+        const addNoise = (filterFreq, q, vol, fType = "bandpass") => {
+          const src = ctx.createBufferSource();
+          src.buffer = createNoiseBuffer(ctx, 3);
+          src.loop = true;
+          const f = ctx.createBiquadFilter();
+          f.type = fType;
+          f.frequency.value = filterFreq;
+          f.Q.value = q;
+          const g = ctx.createGain();
+          g.gain.value = vol;
+          src.connect(f);
+          f.connect(g);
+          g.connect(master);
+          src.start();
+          ambientNodes.push(src, f, g);
+          return { src, f, g };
+        };
+
+        if (type === "horror") {
+          // Eerie wind + deep detuned drone
+          addOsc(55, "sine", 0.55);
+          addOsc(58.5, "sine", 0.35);
+          const wind = addNoise(340, 1.4, 0.38, "bandpass");
+          ambientInterval = setInterval(() => {
+            try {
+              wind.f.frequency.setTargetAtTime(220 + Math.random() * 260, ctx.currentTime, 0.8);
+            } catch {}
+          }, 2200);
+        } else if (type === "suspense") {
+          // Dark hum + subtle heartbeat pulse (~66 BPM)
+          addOsc(65, "triangle", 0.18);
+          ambientInterval = setInterval(() => {
+            try {
+              const now = ctx.currentTime;
+              const playBeat = (offset, peak) => {
+                const o = ctx.createOscillator();
+                const g = ctx.createGain();
+                o.type = "sine";
+                o.frequency.setValueAtTime(62, now + offset);
+                o.frequency.exponentialRampToValueAtTime(38, now + offset + 0.12);
+                g.gain.setValueAtTime(0.001, now + offset);
+                g.gain.linearRampToValueAtTime(peak, now + offset + 0.025);
+                g.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.16);
+                o.connect(g);
+                g.connect(master);
+                o.start(now + offset);
+                o.stop(now + offset + 0.18);
+              };
+              playBeat(0, 0.55);
+              playBeat(0.22, 0.34);
+            } catch {}
+          }, 1150);
+        } else if (type === "romance") {
+          // Gentle warm major-7th pad + soft breeze
+          addOsc(196, "sine", 0.16);
+          addOsc(246.94, "sine", 0.12);
+          addOsc(293.66, "sine", 0.09);
+          addNoise(720, 0.8, 0.14, "lowpass");
+        } else if (type === "scifi") {
+          // Futuristic modulated synth hum
+          const o = addOsc(110, "triangle", 0.18);
+          addOsc(220.4, "sine", 0.1);
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          lfo.frequency.value = 0.25;
+          lfoGain.gain.value = 18;
+          lfo.connect(lfoGain);
+          lfoGain.connect(o.frequency);
+          lfo.start();
+          ambientNodes.push(lfo, lfoGain);
+        } else if (type === "calm") {
+          // Soft tanpura-like Sa-Pa fifth drone + subtle bell resonance
+          addOsc(130.81, "sine", 0.24);
+          addOsc(196.0, "sine", 0.15);
+          addOsc(261.63, "sine", 0.06);
+          ambientInterval = setInterval(() => {
+            try {
+              const now = ctx.currentTime;
+              const o = ctx.createOscillator();
+              const g = ctx.createGain();
+              o.type = "sine";
+              o.frequency.value = 523.25;
+              g.gain.setValueAtTime(0.001, now);
+              g.gain.linearRampToValueAtTime(0.11, now + 0.04);
+              g.gain.exponentialRampToValueAtTime(0.001, now + 1.8);
+              o.connect(g);
+              g.connect(master);
+              o.start(now);
+              o.stop(now + 1.9);
+            } catch {}
+          }, 5200);
+        } else if (type === "sad") {
+          // Soft rain noise + gentle melancholic minor low pad
+          addNoise(950, 0.7, 0.42, "lowpass");
+          addOsc(146.83, "sine", 0.18);
+          addOsc(174.61, "sine", 0.11);
+        } else if (type === "attitude") {
+          // Subtle punchy warm bass hum pulse
+          addOsc(82.41, "triangle", 0.22);
+          ambientInterval = setInterval(() => {
+            try {
+              const now = ctx.currentTime;
+              const o = ctx.createOscillator();
+              const g = ctx.createGain();
+              o.type = "sine";
+              o.frequency.setValueAtTime(98, now);
+              o.frequency.exponentialRampToValueAtTime(48, now + 0.16);
+              g.gain.setValueAtTime(0.001, now);
+              g.gain.linearRampToValueAtTime(0.32, now + 0.02);
+              g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+              o.connect(g);
+              g.connect(master);
+              o.start(now);
+              o.stop(now + 0.24);
+            } catch {}
+          }, 920);
+        } else if (type === "comedy") {
+          // Light crisp upbeat shimmer
+          addOsc(261.63, "sine", 0.09);
+          addOsc(329.63, "sine", 0.07);
+        } else {
+          // Bright / morning breeze
+          addNoise(1100, 0.6, 0.22, "lowpass");
+          addOsc(220, "sine", 0.1);
+          addOsc(329.63, "sine", 0.07);
+        }
+      }
+
+      // Cheerful "Ba-dum-tss" / chime sound effect when a Joke finishes
+      function playJokePunchlineSfx() {
+        const st = KB.getState();
+        if (!st.ambientSound) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const vol = Math.max(0.08, (st.ambientVolume / 100) * 0.65);
+
+        const drum = (offset, fStart, fEnd, dur, amp) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = "triangle";
+          o.frequency.setValueAtTime(fStart, now + offset);
+          o.frequency.exponentialRampToValueAtTime(fEnd, now + offset + dur);
+          g.gain.setValueAtTime(amp * vol, now + offset);
+          g.gain.exponentialRampToValueAtTime(0.001, now + offset + dur);
+          o.connect(g);
+          g.connect(ctx.destination);
+          o.start(now + offset);
+          o.stop(now + offset + dur + 0.02);
+        };
+        drum(0.00, 175, 78, 0.12, 0.9);
+        drum(0.14, 210, 88, 0.13, 0.9);
+
+        // Bright cymbal "tss" shimmer
+        const src = ctx.createBufferSource();
+        src.buffer = createNoiseBuffer(ctx, 0.35);
+        const hp = ctx.createBiquadFilter();
+        hp.type = "highpass";
+        hp.frequency.value = 4200;
+        const cg = ctx.createGain();
+        cg.gain.setValueAtTime(0.32 * vol, now + 0.28);
+        cg.gain.exponentialRampToValueAtTime(0.001, now + 0.62);
+        src.connect(hp);
+        hp.connect(cg);
+        cg.connect(ctx.destination);
+        src.start(now + 0.28);
+      }
+
+      /* =================================================================
+         B. AUTO MOOD-SYNC MAPPING (Stories, Shayari, Jokes, Daily Dose)
+         ================================================================= */
+      const MOOD_PRESETS = {
+        horror:    { label: "Horror 👻",    voiceId: "ghost",     pitch: 0.55, rate: 0.80, ambient: "horror" },
+        comedy:    { label: "Comedy 😄",    voiceId: "comedy",    pitch: 1.25, rate: 1.15, ambient: "comedy", sfx: "badum" },
+        thriller:  { label: "Suspense 🕵",  voiceId: "detective", pitch: 0.85, rate: 0.92, ambient: "suspense" },
+        mystery:   { label: "Mystery 🔍",   voiceId: "detective", pitch: 0.85, rate: 0.92, ambient: "suspense" },
+        romance:   { label: "Romance 💕",   voiceId: "romantic",  pitch: 1.20, rate: 0.88, ambient: "romance" },
+        scifi:     { label: "Sci-Fi 🚀",    voiceId: "robot",     pitch: 0.70, rate: 1.00, ambient: "scifi" },
+        moral:     { label: "Moral 🪷",     voiceId: "dadi",      pitch: 1.05, rate: 0.86, ambient: "calm" },
+        mythology: { label: "Mythology 🪔", voiceId: "narrator",  pitch: 1.05, rate: 0.86, ambient: "calm" },
+        sad:       { label: "Sad 🌧️",       voiceId: "romantic",  pitch: 0.82, rate: 0.76, ambient: "sad" },
+        love:      { label: "Love 💕",      voiceId: "romantic",  pitch: 1.15, rate: 0.85, ambient: "romance" },
+        attitude:  { label: "Swag 🔥",      voiceId: "hero",      pitch: 0.78, rate: 0.95, ambient: "attitude" },
+        inspire:   { label: "Hausla ✨",    voiceId: "narrator",  pitch: 1.00, rate: 0.92, ambient: "calm" },
+        morning:   { label: "Sukoon 🌙",    voiceId: "dadi",      pitch: 1.10, rate: 0.84, ambient: "bright" },
+        joke:      { label: "Comedy 😂",    voiceId: "comedy",    pitch: 1.22, rate: 1.14, ambient: "comedy", sfx: "badum" },
+        riddle:    { label: "Paheli 🧠",    voiceId: "detective", pitch: 0.95, rate: 0.94, ambient: "suspense" },
+        fact:      { label: "Facts 🌍",     voiceId: "rj",        pitch: 1.02, rate: 1.04, ambient: "bright" },
+        ghazal:    { label: "Ghazal 🌧️",    voiceId: "romantic",  pitch: 0.84, rate: 0.78, ambient: "sad" },
+        kisse:     { label: "Seekh 🪷",     voiceId: "dadi",      pitch: 1.04, rate: 0.86, ambient: "calm" }
+      };
+
+      function getMood(key) {
+        return MOOD_PRESETS[key] || MOOD_PRESETS.inspire;
+      }
+
+      /* =================================================================
+         C. BIJECTIVE COMBINATION HELPER (100% Unique, Deterministic IDs)
+         ================================================================= */
+      function mixIndex(localIdx, totalSpace, prime = 173, offset = 37) {
+        return (localIdx * prime + offset) % totalSpace;
+      }
+
+      function pickBijective(localIdx, arrays, prime = 173, offset = 37) {
+        const space = arrays.reduce((acc, a) => acc * a.length, 1);
+        let n = mixIndex(localIdx, space, prime, offset);
+        return arrays.map(arr => {
+          const v = arr[n % arr.length];
+          n = Math.floor(n / arr.length);
+          return v;
+        });
+      }
+
+      /* =================================================================
+         D. 10,000 UNIQUE OFFLINE SHAYARI ENGINE (#S1 - #S10000)
+         ================================================================= */
+      const SHAYARI_CATS = [
+        { id: "love", name: "Love / Ishq", sub: "Mohabbat & Pyaar", icon: "💕", mood: "love", accent: "#EC4899", grad: "linear-gradient(135deg, rgba(157,23,77,0.72), rgba(26,26,36,0.96))" },
+        { id: "sad", name: "Sad / Dard", sub: "Toote Dil Ki Baat", icon: "🌧️", mood: "sad", accent: "#60A5FA", grad: "linear-gradient(135deg, rgba(30,58,138,0.72), rgba(26,26,36,0.96))" },
+        { id: "attitude", name: "Attitude / Swag", sub: "Apna Andaaz", icon: "🔥", mood: "attitude", accent: "#F97316", grad: "linear-gradient(135deg, rgba(154,52,18,0.76), rgba(26,26,36,0.96))" },
+        { id: "dosti", name: "Dosti / Yaari", sub: "Sacche Yaar", icon: "🤝", mood: "inspire", accent: "#22C55E", grad: "linear-gradient(135deg, rgba(20,83,45,0.74), rgba(26,26,36,0.96))" },
+        { id: "bewafa", name: "Bewafa / Judai", sub: "Dhokha & Faasle", icon: "💔", mood: "sad", accent: "#A855F7", grad: "linear-gradient(135deg, rgba(88,28,135,0.72), rgba(26,26,36,0.96))" },
+        { id: "motivational", name: "Motivational", sub: "Hausla & Junoon", icon: "⚡", mood: "inspire", accent: "#F59E0B", grad: "linear-gradient(135deg, rgba(146,64,14,0.74), rgba(26,26,36,0.96))" },
+        { id: "zindagi", name: "Zindagi / Life", sub: "Tajurba & Sach", icon: "🌿", mood: "inspire", accent: "#14B8A6", grad: "linear-gradient(135deg, rgba(17,94,89,0.76), rgba(26,26,36,0.96))" },
+        { id: "gmgn", name: "Morning / Night", sub: "Subah & Chandni", icon: "🌙", mood: "morning", accent: "#38BDF8", grad: "linear-gradient(135deg, rgba(12,74,110,0.76), rgba(26,26,36,0.96))" }
+      ];
+
+      const SHAYARI_LINES = {
+        love: {
+          a: ["Teri muskaan se hi meri subah hoti hai,", "Har dua mein bas tera hi naam aata hai,", "Chupke se jab tu mujhe dekh kar muskurati hai,", "Ishq koi aadat nahi jo badal jaye,", "Tere bina yeh shehar bhi sunsaan lagta hai,", "Ek teri hi baaton ka nasha sa rehta hai,", "Meri har khamoshi ki zubaan ban gaye ho,", "Baarish ki boondein jab chehre ko chhooti hain,", "Nazrein jhuka kar jo tum haan keh deti ho,", "Chandni raat mein jab tera khayal aata hai,", "Hazaron ki bheed mein bhi ek tu hi dikhti hai,", "Dil ne phir se aaj tera hi intezaar kiya,", "Tere haath ki chai aur tere saath ki shaam,"],
+          b: ["tu paas na ho toh dhadkan kho jaati hai.", "yeh dil har pal sirf tujhe hi chahta hai.", "saari duniya ki raunak us pal tham jaati hai.", "yeh toh rooh mein hamesha ke liye bas jaye.", "tere saath har raasta aasaan lagta hai.", "baaki sab kissa bas jhoota sa lagta hai.", "tum meri zindagi ki pehchaan ban gaye ho.", "tujhe yaad karke meri aankhein jhoom uthti hain.", "saari kayanat us pal mein simat si jaati hai.", "dil bina pooche sirf tera hi geet gaata hai.", "yeh mohabbat har bandhan se aage nikalti hai.", "har saans ne chupke se tera naam liya.", "yahi toh hai mera sabse khoobsurat inaam."],
+          c: ["— Bas tu saath rehna.", "— Sacha ishq wahi hai.", "— Dil ki baat, tere naam.", "— Hamesha ke liye.", "— Mera sukoon, sirf tu.", "— Har janam mein.", "— Bina lafzon ke pyaar.", "— Khamosh mohabbat."]
+        },
+        sad: {
+          a: ["Muskurana toh ab bas ek aadat ban gayi hai,", "Jinhein apna samajh kar raaz bataye the,", "Khamosh rehna hi ab behtar lagta hai,", "Aansu puchne wala koi nahi raha ab,", "Raat bhar jaag kar sirf yehi sochte rahe,", "Toote hue khwabon ka shor nahi hota,", "Har kisi ke liye waqt badal jaata hai,", "Bheed mein khade hokar bhi akele lagte hain,", "Dil mein itna dard chhupa kar baithe hain,", "Jise sabse zyada chaha zindagi mein,", "Purani yaadein aaj phir darwaza khatkhata gayi,", "Chupchaap seh liya har sitam humne,", "Waqt ne sab sikhaya par bhulana nahi sikhaya,"],
+          b: ["andar hi andar yeh rooh toot chuki hai.", "wahi log aaj sabse ajnabee ban gaye hain.", "har lafz ke peeche ab ek zakhm chhupta hai.", "khud se hi lad kar shaam guzar jaati hai.", "kya galti thi hamari jo woh chhod gaye.", "bas takiye par gire aansu sab keh jaate hain.", "sirf apna hi naseeb wahi khada rehta hai.", "sab apne-apne raston par nikal chuke hain.", "ek muskaan mein sab kuch dafna kar baithe hain.", "usi ne sabse gehra zakhm diya dil ko.", "hum muskura kar phir se chup ho gaye.", "kyunki shikayat karne ka ab haq bhi na raha.", "har chehre mein ab bhi wahi aks nazar aaya."],
+          c: ["— Dard lafzon se bada hai.", "— Khamosh shaam.", "— Dil ki gehrai.", "— Bas ek yaad.", "— Adhoori kahani.", "— Toote alfaaz.", "— Tanha raat.", "— Dil-e-dard."]
+        },
+        attitude: {
+          a: ["Hum apni marzi ke maalik hain janab,", "Jalta hai zamana toh jalne do,", "Khamosh rehte hain toh kamzor mat samajhna,", "Hamara andaaz alag hai duniya se,", "Jo humein pasand nahi woh bhaad mein jaye,", "Sheher mein shor nahi hamara naam kaafi hai,", "Hum gir kar uthna jaante hain,", "Kisi ki chamchagiri humne seekhi nahi,", "Apni sharton par jeete hain zindagi,", "Jhukna hamari fitrat mein nahi dost,", "Muqabla karna hai toh barabari ka karo,", "Aaina humein wahi dikhata hai,", "Sher akela hi jungle par raaj karta hai,"],
+          b: ["bheed ki tarah chalna humein nahi aata.", "apna level hum khud banate hain.", "toofan aane se pehle samundar bhi shant hota hai.", "hum copy nahi, seedha original banate hain.", "hum apni duniya ke khud badshah hain.", "dushman ko dekhkar hi sab samajh jaata hai.", "haar ko hum bas ek sabak maante hain.", "izzati kamai hai, kisi se maangi nahi.", "kisi ke darr se hum rukte nahi.", "sacha dil aur tez dimag hi kaafi hai.", "peeth peeche toh sabhi bolte hain.", "jo asli ho, dikhawa humein nahi aata.", "bheed toh sirf tamasha dekhne aati hai."],
+          c: ["— Apna Swag.", "— Royal Andaaz.", "— No Fear.", "— King Mindset.", "— Asli Pehchaan.", "— Level Up.", "— Bold & True.", "— Respect First."]
+        },
+        dosti: {
+          a: ["Sacche dost daulat se nahi milte,", "Ek acha yaar hazaar kitaabon ke barabar hai,", "School aur college ki woh masti yaad hai,", "Har mushkil mein jo bina bulaye aa jaye,", "Chaai ki tapri par jo ghanton baithte hain,", "Paisa toh har koi kama leta hai,", "Rishton mein sabse pyaara rishta dosti hai,", "Jiske saamne rona bhi sharam na lage,", "Zindagi ke safar mein sab badal jaate hain,", "Hansi mazaak ke beech jo fikar chhupi hoti hai,", "Kismat wale hote hain woh log,", "Dosti koi sauda nahi jo khatam ho jaye,", "Ek call par jo sab kaam chhod de,"],
+          b: ["yeh toh kismat se naseeb hote hain.", "jo haar mein bhi jeet ki umeed jaga de.", "woh bina wajah hasne wale din sabse khaas hain.", "bas wahi zindagi ka asli yaar hota hai.", "wahi log dil ka asli bhoj halka karte hain.", "par sacche yaar sirf duaaon se milte hain.", "isme na koi shart, na koi hisaab hota hai.", "wahi dost sabse apna aur sacha hota hai.", "sirf pakke yaar hi kandhe par haath rakhte hain.", "wahi sacchi yaari ki asli pehchaan hoti hai.", "jinhe apne jaisa ek pagal dost milta hai.", "yeh toh aakhri saans tak saath nibhati hai.", "bas us dost ka koi jawab nahi hota."],
+          c: ["— Yaari Zindabad.", "— Tere Jaisa Yaar.", "— Best Friends.", "— Dil Se Dosti.", "— Har Waqt Saath.", "— Asli Yaar.", "— Pakki Dosti.", "— Forever Squad."]
+        },
+        bewafa: {
+          a: ["Woh waade toh badi shaandar karte the,", "Humne toh dil ki chaabi unke haath di,", "Jhoothi muskaan ke peeche sach chhupaye rahe,", "Aaj unhe hamari yaad tak nahi aati,", "Jo kabhi kehte the tere bina mar jayenge,", "Bharosa humne aankhein band karke kiya,", "Mohabbat mein humne sab kuch luta diya,", "Ab kisi par aitbaar karne se darr lagta hai,", "Unki bewafai ne humein yeh sikhaya,", "Saath chalne ki kasam kha kar chale gaye,", "Hum phool samajh kar dil mein rakhte rahe,", "Waqt ke saath unke rang badal gaye,", "Nafrat bhi nahi karte ab unse hum,"],
+          b: ["par nibhaane ke waqt seedha mukar gaye.", "par woh usi darwaze ko hamesha ke liye band kar gaye.", "aur ilzaam hum par hi laga kar chale gaye.", "jo kabhi har raat humein message kiye bina nahi sote the.", "aaj wahi humein anjaan keh kar guzar gaye.", "unhone usi bharose ka faayda utha liya.", "par woh aakhri mein sirf tanhai de gaye.", "kyunki apno ne hi sabse zyada chot di hai.", "har chamakti cheez sona nahi hoti.", "beech raaste mein haath chhod kar gaye.", "aur woh kaanta ban kar saans chubha gaye.", "hum aaj bhi wahin ruk kar unka intezaar karte rahe.", "bas dua hai unhe bhi saccha pyar samajh aa jaye."],
+          c: ["— Judai Ka Sach.", "— Bewafai.", "— Toota Bharosa.", "— Alvida.", "— Kissa Khatam.", "— Faasle.", "— Sabak Mila.", "— Khamosh Alvida."]
+        },
+        motivational: {
+          a: ["Hausla mat haar aye musafir,", "Jo raat bhar jaag kar sapne bunte hain,", "Chhote kadam hi badi manzil tak le jaate hain,", "Kamyabi ek din mein nahi milti,", "Log kahenge tumse nahi hoga,", "Darr ko apne peeche chhod de dost,", "Mushkilein sirf unke raaste mein aati hain,", "Haar toh sirf ek rukawat hai,", "Aaj ka pasina kal ka inaam banega,", "Khud par bharosa rakhna seekho,", "Andhera kitna bhi gehra kyun na ho,", "Uth aur phir se shuruaat kar,", "Zindagi unhe hi salaam karti hai,"],
+          b: ["manzil ab zyada door nahi hai.", "wahi ek din itihas likh jaate hain.", "bas rukne ka naam kabhi mat lena.", "par ek din zaroor mil kar rehti hai.", "tu bas apni mehnat se jawab de dena.", "aage tera poora aasmaan khula hai.", "jo oonchi udaan bharne ki himmat rakhte hain.", "asli jeet phir se uthne mein hai.", "aaj ki mehnat kal ki pehchaan banegi.", "duniya khud tere kadam chumne aayegi.", "subah ki ek kiran sab badal deti hai.", "teri kahaani abhi khatam nahi hui.", "jo gir kar bhi muskurate hue daudte hain."],
+          c: ["— Hausla Rakho.", "— Never Give Up.", "— Keep Rising.", "— Mehnat Zindabad.", "— Jeet Teri Hogi.", "— Udaan.", "— Ek Nayi Subah.", "— Himmat."]
+        },
+        zindagi: {
+          a: ["Zindagi ek kitab ki tarah hoti hai,", "Waqt kisi ke liye nahi rukta,", "Chhoti khushiyon mein hi asli sukoon hai,", "Insaan jitna saadgi se jeeta hai,", "Har galti ek naya tajurba sikhaati hai,", "Paisa zaroori hai par sab kuch nahi,", "Jaisa karoge waisa hi laut kar aayega,", "Sabr ka phal der se milta hai,", "Aaj ko khul kar jee lo doston,", "Bade-bade sapne zaroor dekho,", "Har insaan apne dil mein ek jang lad raha hai,", "Duniya mein sabse badi daulat shanti hai,", "Jo waqt ke saath badalna seekh leta hai,"],
+          b: ["har din ek naya panna palat ta hai.", "jo aaj kho diya woh kal nahi milta.", "badi chahat aksar neend chheen leti hai.", "utna hi gehra uska chain hota hai.", "bas dil par bojh mat rakho.", "sacche rishton ki keemat koi note nahi lagata.", "karm ka hisaab kabhi galat nahi hota.", "par uska swad sabse meetha hota hai.", "kal ka bharosa kisi ne nahi dekha.", "par apni mitti ko kabhi mat bhoolna.", "isliye sabse meetha aur narm bolo.", "aur woh sabse kam logon ke paas hai.", "wahi har toofan mein tika rehta hai."],
+          c: ["— Zindagi Ke Rang.", "— Sacchi Baat.", "— Dil Ki Seekh.", "— Sukoon.", "— Waqt Ki Baat.", "— Life Note.", "— Asli Sach.", "— Tajurba."]
+        },
+        gmgn: {
+          a: ["Subah ki pehli kiran muskaan lekar aaye,", "Taazi hawa aur ek cup garam chai,", "Chand sitare jab aasmaan sajate hain,", "Nayi subah, nayi umeedein, naya din,", "Raat ki khamoshi mein sab gham bhool jao,", "Suraj ki roshni aapke ghar khushiyan laye,", "Meethi si neend aur pyare se khwab,", "Har subah ek naya mauka hoti hai,", "Taaron ki chhaaon mein aaram se so jao,", "Khushbu phoolon ki aapka din mehka de,", "Aankhein band karke sukoon ki saans lo,", "Dil saaf aur iraade mazboot rakho,", "Is pyari raat mein bas yahi dua hai,"],
+          b: ["aaj ka har pal khushiyon se bhar jaye.", "aapki subah bilkul shandaar ban jaye.", "hum dil se aapko Good Night keh jaate hain.", "aapke sapne aaj sach hone ka ho shubh din.", "kal ki subah ek nayi jeet lekar aaye.", "har kaam aapka aasani se poora ho jaye.", "aapko mubarak ho aaj ki shubh raat.", "beete kal ko peeche chhod aage badho.", "subah naye josh ke saath jaag jao.", "har mushkil ko aasaan bana de.", "kal ek khoobsurat subah aapka intezaar kar rahi hai.", "aaj ka din sabse behtareen banega.", "aapki har dua qubool ho."],
+          c: ["— Good Morning ☀️", "— Shubh Prabhat 🌼", "— Good Night 🌙", "— Sweet Dreams ✨", "— Happy Day 😊", "— Shabba Khair 🌌", "— Naya Savera 🌅", "— Sukoon Bhari Raat 💤"]
+        }
+      };
+
+      function getShayari(globalId) {
+        const id = Math.max(1, Math.min(10000, Number(globalId) || 1));
+        const cIdx = Math.floor((id - 1) / 1250);
+        const cat = SHAYARI_CATS[cIdx];
+        const localIdx = (id - 1) % 1250;
+        const d = SHAYARI_LINES[cat.id];
+        const [l1, l2, tag] = pickBijective(localIdx, [d.a, d.b, d.c], 197, 43);
+        return {
+          key: `S:${id}`,
+          codeId: `#S${id}`,
+          id,
+          type: "shayari",
+          catId: cat.id,
+          catName: cat.name,
+          mood: cat.mood,
+          accent: cat.accent,
+          text: `${l1}\n${l2}`,
+          sub: tag
+        };
+      }
+
+      /* =================================================================
+         E. 10,000 UNIQUE OFFLINE CHUTKULE / JOKES ENGINE (#J1 - #J10000)
+         ================================================================= */
+      const JOKE_CATS = [
+        { id: "patipatni", name: "Pati-Patni", sub: "Ghar Ka Comedy Show", icon: "💑", mood: "joke", accent: "#F59E0B", grad: "linear-gradient(135deg, rgba(180,83,9,0.74), rgba(26,26,36,0.96))" },
+        { id: "teacher", name: "Teacher-Student", sub: "Class Ki Masti", icon: "📚", mood: "joke", accent: "#38BDF8", grad: "linear-gradient(135deg, rgba(3,105,161,0.74), rgba(26,26,36,0.96))" },
+        { id: "santa", name: "Santa-Banta", sub: "Desi Dhamaka", icon: "😂", mood: "joke", accent: "#FB923C", grad: "linear-gradient(135deg, rgba(194,65,12,0.74), rgba(26,26,36,0.96))" },
+        { id: "doctor", name: "Doctor-Patient", sub: "Clinic Comedy", icon: "🩺", mood: "joke", accent: "#34D399", grad: "linear-gradient(135deg, rgba(6,95,70,0.74), rgba(26,26,36,0.96))" },
+        { id: "dosti", name: "Dosti / College", sub: "Hostel & Yaari", icon: "🎓", mood: "joke", accent: "#818CF8", grad: "linear-gradient(135deg, rgba(55,48,163,0.74), rgba(26,26,36,0.96))" },
+        { id: "office", name: "Office / Boss", sub: "Corporate Dard", icon: "💼", mood: "joke", accent: "#F472B6", grad: "linear-gradient(135deg, rgba(157,23,77,0.72), rgba(26,26,36,0.96))" },
+        { id: "kids", name: "Bacchon Ke Jokes", sub: "Chintu Ki Duniya", icon: "🧒", mood: "joke", accent: "#FACC15", grad: "linear-gradient(135deg, rgba(133,77,14,0.74), rgba(26,26,36,0.96))" },
+        { id: "savage", name: "One-Liners & Savage", sub: "Teekhe Punch", icon: "⚡", mood: "joke", accent: "#2DD4BF", grad: "linear-gradient(135deg, rgba(15,118,110,0.76), rgba(26,26,36,0.96))" }
+      ];
+
+      const JOKE_BANK = {
+        patipatni: {
+          a: ["Patni: Suno ji, shaadi se pehle toh aap mujhe chaand-taare tod laane ko kehte the!", "Patni: Aaj shaadi ki anniversary hai, batao kya gift doge?", "Pati: Mujhe lagta hai maine duniya ki sabse samajhdar ladki se shaadi ki hai.", "Patni: Aaj mere khane mein koi kami toh nahi hai na?", "Pati: Jaane do na, chhoti si baat par kyun ro rahi ho?", "Patni: Agar meri yaadasht chali jaye toh aap kya karoge?", "Pati: Main chai bana raha hoon, cheeni kitni dalun?", "Patni: Suniye, padosi ne nayi gaadi li hai!", "Pati: Aaj office se jaldi aa gaya, bolo kahan chalna hai?", "Patni: Mera phone hang ho raha hai, naya dila do.", "Pati: Aaj subah sapne mein tum mujhse lad rahi thi!", "Patni: Sach batana, main moti toh nahi lag rahi?", "Pati: Maine aaj gym join kar liya hai!"],
+          b: ["Pati: Haan jaan, tab neend mein tha, ab aankhein khul chuki hain!", "Pati: Tumhara naam 'Google' rakh doon kya? Kyunki har sawaal ka jawab tumhare paas hi hota hai!", "Patni: Shukriya ji! Waise maine bhi apni kismat par chup hi rehna behtar samjha!", "Pati: Arre nahi! Namak toh bilkul samundar jaisa perfect hai!", "Patni: Main ro nahi rahi, main toh aankhon se apne gusse ko recharge kar rahi hoon!", "Pati: Main pehle doctor se poochunga ki yeh magic dobara kaise hota hai!", "Patni: Jitni shaadi se pehle baaton mein thi, utni hi daal do!", "Pati: Chalo theek hai, hum bhi unke ghar ke bahar khade hokar selfie le lete hain!", "Patni: Pehle bartan dekh lo, phir shopping mall ka rasta dikhati hoon!", "Pati: Tumhara phone hang nahi, tumhari selfie dekh kar sharma raha hai!", "Patni: Toh kya hua, sapne mein bhi galti tumhari hi rahi hogi!", "Pati: Bilkul nahi! Bas camera thoda zyada healthy hai!", "Patni: Wah! Pehle ghar ka cylinder upar rakh do, wahi asli workout hai!"],
+          c: ["(Patni abhi bhi belan dhoondh rahi hai)", "(Ghar mein sannata)", "(Hasna mana hai!)", "(Pati ne chupchaap chai bana di)", "(Full family comedy)", "(Shaadi ka asli sach)", "(Comedy Gold)", "(Tag your partner!)"]
+        },
+        teacher: {
+          a: ["Teacher: Pappu, tum itni der se class mein kya soch rahe ho?", "Teacher: Batao bijli kahan se aati hai?", "Teacher: Agar tumhare paas 10 aam hain aur dost 4 maang le toh kitne bachenge?", "Teacher: Kal homework kyun nahi kiya?", "Teacher: English mein translate karo — 'Main ghar ja raha hoon'.", "Teacher: Aaj kaun sa din hai aur iska kya matlab hai?", "Teacher: Board par kya likha hai padh kar sunao!", "Teacher: Exam mein pass hone ka sabse acha tareeka kya hai?", "Teacher: Tumhari attendance itni kam kyun hai?", "Teacher: Batao Taj Mahal kisne banwaya tha?", "Teacher: Apne dost ki copy kyun dekh rahe ho?", "Teacher: Science ke hisaab se insaan ne kya seekha?", "Teacher: Kal agar late aaye toh class ke bahar khada kar dunga!"],
+          b: ["Pappu: Sir, main soch raha hoon ki yeh 'X' har maths question mein gum kyun ho jaata hai!", "Pappu: Sir, bijli mere mama ke gaon se aati hai, kyunki light jaate hi sab mama ko yaad karte hain!", "Pappu: 10 hi bachenge sir, kyunki mera dost itna kanjoos hai ki aam chhodega hi nahi!", "Pappu: Sir, light chali gayi thi aur mombatti jalate hi galti se copy par chai gir gayi!", "Pappu: Sir, 'I am tata bye-bye to school!'", "Pappu: Sir, aaj Sunday ki tayari ka rehearsal day hai!", "Pappu: Sir, chashma ghar bhool aaya, waise aapka writing bhi thoda mystery movie jaisa lagta hai!", "Pappu: Sir, pen mein ink zyada aur dimag mein tension kam rakho!", "Pappu: Sir, main roz aata hoon, bas neend mein invisibility mode ON rehta hai!", "Pappu: Sir, mistri aur majdooron ne! Shah Jahan ne toh bas selfie ke liye idea diya tha!", "Pappu: Sir, dekh nahi raha, check kar raha hoon ki woh galat na likh de!", "Pappu: Sir, yahi ki chai thandi hone se pehle pee leni chahiye!", "Pappu: Koi baat nahi sir, wahan se canteen ka view aur bhi acha aata hai!"],
+          c: ["(Poori class has padi)", "(Teacher ne sar pakad liya)", "(Backbencher logic!)", "(Zero marks, 100 swag)", "(School days yaad aa gaye)", "(Desi student power)", "(Pappu rocks!)", "(Principal ko mat batana)"]
+        },
+        santa: {
+          a: ["Santa ne Banta se pucha: Yaar yeh 'Silent Mode' ka kya matlab hota hai?", "Banta doctor ke paas gaya aur bola: Mujhe raat ko neend nahi aati!", "Santa railway station par baitha tha aur chilla raha tha!", "Santa ne naya helmet kharida aur us par sticker lagaya!", "Banta ne Santa se kaha: Chalo aaj chand par chalte hain!", "Santa interview dene gaya — HR bola: Apni sabse badi kamzori batao!", "Santa ne dukaan par jaakar pucha: Yeh ghee shuddh hai kya?", "Banta bank mein jaakar bola: Mera account khol do!", "Santa ne TV remote par tape kyun chipka di?", "Banta ne Santa se kaha: Teri ghadi toh band hai!", "Santa restaurant mein baithkar waiter se bola:", "Banta ne raat ke 2 baje Santa ko call lagayi:", "Santa ne car kharidi aur sabhi friends ko party di:"],
+          b: ["Banta bola: Matlab phone bhi pati ki tarah chupchap sab sunta hai!", "Doctor bola: Toh sone ki acting karo, dimag confuse hokar so jayega!", "Kisi ne pucha kya hua? Santa: Mera ticket gum ho gaya — ab main seat par nahi, darr par baitha hoon!", "Likha tha: 'Isme dimag surakshit hai — kripya check na karein!'", "Santa bola: Pagal hai kya? Raat ko jayenge toh andhere mein rasta kaise dikhega!", "Santa bola: Sir, main bina chai ke sach aur chai ke baad bahut zyada sach bol deta hoon!", "Dukaandar: Haan bhai, bilkul gaay ki kasam! Santa: Gaay ko chhod, pehle receipt do!", "Manager: Photo laaye ho? Banta: Haan ji, mera Aadhaar mein toh handsome lag hi nahi raha!", "Banta ne pucha toh bola: Taaki koi galti se bhi 'News' channel na laga de!", "Santa bola: Band nahi hai bhai, yeh bas apne mood ke hisaab se chal rahi hai!", "Bhai ek aisa khana lao jisme bill dekh kar heart attack na aaye!", "Santa bola: Kya hua? Banta: Kuch nahi, check kar raha tha ki tu so raha hai ya nahi!", "Sab bole car kahan hai? Santa: Parking mein — par chaabi abhi showroom wale se maangni hai!"],
+          c: ["(Desi legend Santa-Banta)", "(Full Punjabiyat comedy)", "(Logic ne resign kar diya)", "(Classic joke!)", "(Banta shocked!)", "(Has-has ke pet dard)", "(Share with dost)", "(Wah ustaad!)"]
+        },
+        doctor: {
+          a: ["Patient: Doctor sahab, mujhe bhoolne ki bimari ho gayi hai!", "Patient: Doctor, jab main chai peeta hoon toh meri aankh mein dard hota hai!", "Patient: Mujhe lagta hai main invisible ho gaya hoon!", "Patient: Doctor sahab, meri neend mein bahut ajeeb sapne aate hain!", "Patient: Kya mera operation zaroori hai?", "Patient: Doctor sahab, mujhe har cheez do-do dikhayi deti hai!", "Patient: Roz subah uthte hi thakaan lagti hai!", "Patient: Doctor, meri zubaan par kaboo nahi rehta!", "Patient: Yeh dawai din mein kitni baar leni hai?", "Patient: Doctor sahab, kya chai chhodni padegi?", "Patient: Mujhe bahut gussa aata hai, koi upaay batao!", "Patient: Doctor, main sapne mein cricket khelta hoon!", "Patient: Aapki fees kitni hai?"],
+          b: ["Doctor: Yeh bimari kab se hai? Patient: Kaun si bimari doctor?", "Doctor: Chammach cup se bahar nikaal kar piya karo bhai!", "Doctor: Agla patient andar aao, koi yahan nahi hai! (Patient rone laga!)", "Doctor: Pehle mobile phone 11 baje rakhna shuru karo, sapne khud HD se Normal ho jayenge!", "Doctor: Bilkul nahi, bas tumhara bill thoda serious hai!", "Doctor: Theek hai, toh pehle dono ek-ek hazaar fees jama kar do!", "Doctor: Alarm ke baad 5 baar snooze dabane ko 'exercise' nahi kehte!", "Doctor: Yeh clinic hai bhai, iska ilaaj sirf sasur ji ke ghar hi milta hai!", "Doctor: Jab tak tumhe yaad rahe, aur yaad na rahe toh padosi se pooch lena!", "Doctor: Agar chai chhod di toh tumhare friends mujhe maar denge!", "Doctor: Jab gussa aaye toh 10 tak gino — aur phir yaad karo ki bill kisne bharna hai!", "Doctor: Wah! Kal se padhai ka sapna dekho toh shayad pass ho jao!", "Doctor: 500 rupaye. Patient: Itna mehenga? Doctor: Isme free hasi shamil hai!"],
+          c: ["(Clinic mein laughter attack)", "(Doctor bhi has pade)", "(Prescription: 2 jokes daily)", "(Medical comedy)", "(Bill dekhte hi theek)", "(Take care & laugh)", "(Healthy joke)", "(100% side-effect free)"]
+        },
+        dosti: {
+          a: ["Hostel mein dost: Bhai aaj maggi meri taraf se!", "Dost 1: Yaar tera phone charge ho gaya kya?", "College canteen mein dost: Bhai paise nahi hain, tu de dena!", "Dost 1: Bro aaj gym pakka chalenge!", "Hostel roommate: Yaar kal se subah 6 baje uthunga!", "Dost 1: Mera crush mujhe dekh kar muskura rahi hai!", "Dost 2: Yaar exam ki taiyari kaisi chal rahi hai?", "Dost 1: Tu mera sabse sacha dost hai na?", "Dost 2: Bhai ek serious baat puchni thi!", "College mein dost: Aaj lecture attend karein kya?", "Dost 1: Bhai meri bike mein petrol dalwa de!", "Dost 2: Yaar tera password kya hai?", "Dost 1: Aaj party dunga, jo chahiye woh mangao!"],
+          b: ["Par paani, masala aur gas sab tera hoga!", "Dost 2: Haan bhai, 2% se 3% ho gaya — ab tu poori movie dekh le!", "Dost 2: Teri yeh dialogue itni purani hai ki canteen wale uncle ne bhi yaad kar li!", "Dost 2: Bilkul! Bas bed se uthne ka time kal morning fix karte hain!", "Dost 1: Achha? Toh aaj raat alarm ko bhi good luck keh kar sona!", "Dost 2: Peeche dekh bhai, tere peeche chaiwala samosa lekar khada hai!", "Dost 1: Bas syllabus ka naam padh liya hai, ab confidence full hai!", "Dost 2: Haan bhai! Ab bol kitne rupaye chahiye?", "Dost 1: Haan bol, bas pyaar aur paise dono ke baare mein mat poochna!", "Dost 2: Agar chai peene jaana ho toh haan, warna canteen zyada safe hai!", "Dost 2: Petrol se pehle mera purana 200 rupaye ka udhaar toh wapas kar!", "Dost 1: 'udhaar_mat_maang_123'!", "Dost 2: Waiter, pehle 2 samosa laao, bhai ka mood badal gaya toh mushkil hogi!"],
+          c: ["(Hostel life forever!)", "(Tag your pakka dost)", "(Yaari ke kisse)", "(College nostalgia)", "(100% relatable)", "(Chai pe charcha)", "(Bro code!)", "(Dosti Zindabad)"]
+        },
+        office: {
+          a: ["Boss: Tum 10 minute late kyun aaye?", "HR: Aapko yeh job kyun chahiye?", "Boss: Aaj weekend par thoda kaam kar loge?", "Colleague: Bhai Friday evening ka kya plan hai?", "Boss: Tumhari report abhi tak nahi aayi!", "Employee: Sir, chhutti chahiye thi!", "HR: Salary expectation kya hai?", "Boss: Hum ek family ki tarah hain!", "Employee: Sir appraisal kab milega?", "Colleague: Coffee peene chalein?", "Boss: Is task ko 'urgent' mark kiya hai!", "Employee: Work from home mein kya faayda hai?", "Manager: Monday morning meeting 9 baje hai!"],
+          b: ["Employee: Sir, main office ke bahar hi tha, bas Monday ko face karne ki himmat juta raha tha!", "Candidate: Kyunki kiraya aur Wi-Fi free mein nahi milta madam!", "Employee: Sir, weekend par mera laptop bhi sota hai, main usse disturb nahi karta!", "Dost: Pehle neend poori, phir Netflix, phir Monday ka tension!", "Employee: Sir, report meri tarah thodi confused hai, 5 minute mein samjhakar bhejta hoon!", "Boss: Kya zaroori kaam hai? Employee: Sir, neend ka pending quota poora karna hai!", "Candidate: Jitni mein aapka chai-samosa aur mera EMI dono has kar chal jayein!", "Employee: Sir, toh kya main aaj shaam ko papa se pocket money maang sakta hoon?", "Boss: Jab tumhare email mein 'ASAP' dikhna band ho jaye!", "Dost: Haan bhai, office mein yahi ek kaam hai jo time par hota hai!", "Employee: Sir, agar sab urgent hai toh kuch bhi urgent nahi hota!", "Employee: Yeh ki pajama pehen kar professional email bhej sakte hain!", "Team: Sir, Sunday shaam ko hi bhejna zaroori tha kya?"],
+          c: ["(Corporate life ki sachai)", "(Monday blues!)", "(Send to office buddy)", "(Meeting could be an email)", "(Salary credited vibes)", "(Work-life balance!)", "(HR shocked)", "(Chai break zindabad)"]
+        },
+        kids: {
+          a: ["Chintu ne mummy se pucha: Mummy, yeh taare kahan jaate hain din mein?", "Golu ne papa se kaha: Papa, main bada hokar pilot banunga!", "Pinku ne dadi se pucha: Dadi, aapki umar kitni hai?", "Chintu ne bhai se pucha: Aaj mere paas 2 chocolate hain!", "Babu ne mummy se kaha: Mujhe neend nahi aa rahi!", "Chintu: Papa, mobile ki battery khatam ho gayi!", "Golu: Mummy, school mein mere full marks aaye!", "Pinku: Teacher ne kaha kal drawing laana!", "Chintu: Dadi, ek aur kahani sunao na!", "Babu: Papa, aap office kyun jaate ho?", "Golu: Mujhe sabzi nahi khani, pizza chahiye!", "Chintu: Bhai, aaj mera birthday hai!", "Pinku: Mummy, barish kyun hoti hai?"],
+          b: ["Mummy: Beta, woh school jaate hain aur raat ko wapas khelne aate hain!", "Papa: Wah! Pehle apna room toh saf kar lo, phir hawai jahaj udana!", "Dadi: Beta, itni ki jitni baar tune khilone tode hain!", "Bhai: Toh ek mujhe de de! Chintu: Nahi, yeh dono meri ek hi pocket ke dost hain!", "Mummy: Toh aankhein band karo, cartoon khud sapne mein aayenge!", "Papa: Accha hua! Ab dono milkar asli khel khelte hain!", "Mummy: Sach? Golu: Haan! Drawing mein sabse gol suraj mera tha!", "Mummy: Kya banaya? Pinku: Ek gajar — bas rang hara ho gaya!", "Dadi: Pehle so jao, kal subah sher aur bandar ki nayi kahani sunayenge!", "Papa: Taaki tumhare liye toys aur chocolate aa sakein beta!", "Mummy: Pehle hari sabzi khao, phir Superman jaisi power aayegi!", "Bhai: Wah! Chintu: Toh ab meri saari galti maaf!", "Mummy: Taaki ped-paudhe aur tumhare jaise pyare bacche nahaa sakein!"],
+          c: ["(Chintu Cutie!)", "(Bachpan Ki Masti)", "(Pyari Hansi)", "(Kids Special)", "(Dadi-Pota Love)", "(Sweet Moment)", "(Massom Logic)", "(Smile Please 😊)"]
+        },
+        savage: {
+          a: ["Log mere baare mein kya sochte hain,", "Mera dimag Google jaisa hai,", "Kuch logon ki yaadasht itni achi hoti hai,", "Jitna zyada main chup rehta hoon,", "Main late nahi hota kabhi,", "Aaj kal sabhi smart ban rahe hain,", "Jo log peeth peeche baat karte hain,", "Main diet par hoon —", "Kuch log sirf Wi-Fi ki tarah hote hain,", "Gussa aane par main kuch nahi bolta,", "Mera phone bhi mujh jaisa hai —", "Zyada tension mat liya karo,", "Jinka dil saaf hota hai,"],
+          b: ["yeh sochne ka time mujhe bilkul nahi mila.", "bas ek cheez nahi milti — mera kho gaya sleep schedule.", "ki unhe apna udhaar bhi kabhi yaad nahi aata.", "utni hi tez log apni galti bhool jaate hain.", "bas baaqi sab zaroorat se zyada jaldi aa jaate hain.", "par charging abhi bhi unki 2% par hi atki hai.", "woh usi jagah rehne ke kaabil hote hain.", "ek haath mein salad aur doosre mein samosa!", "pass aate hi signal gayab ho jaata hai.", "bas seedha unki 'silent list' mein entry de deta hoon.", "battery low ho toh kisi ki nahi sunta.", "waise bhi achi neend sabse badi jeet hai.", "unke circle mein log kam par quality high hoti hai."],
+          c: ["— Savage Reply 🔥", "— Thug Life", "— Mic Drop", "— Mood: Unbothered", "— Desi Savage", "— One-Liner King", "— Instant Roast", "— Pure Swag"]
+        }
+      };
+      const JOKE_OPENERS = ["", "Aaj ka khas joke:", "Suno bhai:", "Chai pe ek joke:", "Non-stop comedy:", "Mood fresh karne ke liye:", "Badi mazedaar baat:", "Hassna zaroori hai:", "Ek dam taaza:", "Desi tadka:", "Morning laugh:", "Evening fun:", "Full family special:"];
+      const JOKE_EPILOGUES = ["", "😂", "🤣🤣", "😜", "🔥", "😄", "👏", "🙌"];
+
+      function getJoke(globalId) {
+        const id = Math.max(1, Math.min(10000, Number(globalId) || 1));
+        const cIdx = Math.floor((id - 1) / 1250);
+        const cat = JOKE_CATS[cIdx];
+        const localIdx = (id - 1) % 1250;
+        const d = JOKE_BANK[cat.id];
+        const pairCount = Math.min(d.a.length, d.b.length);
+        const pIdx = localIdx % pairCount;
+        const rest = Math.floor(localIdx / pairCount);
+        const opener = JOKE_OPENERS[rest % JOKE_OPENERS.length];
+        const ep = JOKE_EPILOGUES[Math.floor(rest / JOKE_OPENERS.length) % JOKE_EPILOGUES.length];
+        const punch = d.c[(localIdx * 3) % d.c.length];
+        const q = d.a[pIdx];
+        const a = d.b[pIdx];
+        return {
+          key: `J:${id}`,
+          codeId: `#J${id}`,
+          id,
+          type: "joke",
+          catId: cat.id,
+          catName: cat.name,
+          mood: "joke",
+          accent: cat.accent,
+          text: `${opener ? opener + "\n" : ""}${q}\n\n${a}${ep ? " " + ep : ""}`,
+          sub: punch
+        };
+      }
+
+      /* =================================================================
+         F. DAILY DOSE (8 SECTIONS, 19,000+ UNIQUE OFFLINE ITEMS)
+         ================================================================= */
+      const DAILY_SECTIONS = [
+        { id: "status",   prefix: "Q", count: 5000, name: "Status & Bio",    sub: "Attitude, Love, Sad, Gym, Royal", icon: "💎", mood: "attitude", accent: "#F97316", tags: ["Attitude","Love","Sad","Gym","Royal"], grad: "linear-gradient(135deg, rgba(194,65,12,0.72), rgba(26,26,36,0.96))" },
+        { id: "suvichar", prefix: "V", count: 2000, name: "Suvichar",        sub: "Aaj Ka Vichar & Motivation",      icon: "☀️", mood: "inspire",  accent: "#F59E0B", tags: null, grad: "linear-gradient(135deg, rgba(146,64,14,0.72), rgba(26,26,36,0.96))" },
+        { id: "paheli",   prefix: "P", count: 2000, name: "Paheliyan",       sub: "Brain Teasers & Riddles",         icon: "🧩", mood: "riddle",   accent: "#818CF8", tags: null, grad: "linear-gradient(135deg, rgba(55,48,163,0.72), rgba(26,26,36,0.96))" },
+        { id: "facts",    prefix: "F", count: 2500, name: "Rochak Tathya",   sub: "Itihas, Vigyan, Space, India",    icon: "🌍", mood: "fact",     accent: "#06B6D4", tags: ["Itihas","Vigyan","Space","India","Duniya"], grad: "linear-gradient(135deg, rgba(14,116,144,0.74), rgba(26,26,36,0.96))" },
+        { id: "muhavare", prefix: "M", count: 1500, name: "Desi Muhavare",   sub: "Matlab & Example Usage",          icon: "🗣️", mood: "moral",    accent: "#22C55E", tags: null, grad: "linear-gradient(135deg, rgba(20,83,45,0.74), rgba(26,26,36,0.96))" },
+        { id: "wishes",   prefix: "W", count: 2000, name: "Festival Wishes", sub: "Birthday, Diwali, Holi, Eid",     icon: "🎉", mood: "morning",  accent: "#EC4899", tags: ["Birthday","Anniversary","Diwali","Holi","Eid","New Year"], grad: "linear-gradient(135deg, rgba(157,23,77,0.72), rgba(26,26,36,0.96))" },
+        { id: "ghazal",   prefix: "G", count: 2500, name: "Ghazal & Nazm",   sub: "2-Line & 4-Line Poetic",          icon: "🌧️", mood: "ghazal",   accent: "#A855F7", tags: null, grad: "linear-gradient(135deg, rgba(88,28,135,0.72), rgba(26,26,36,0.96))" },
+        { id: "kisse",    prefix: "K", count: 1500, name: "Jeevan Ke Kisse", sub: "Chanakya, Birbal, Tenali Rama",   icon: "📖", mood: "kisse",    accent: "#14B8A6", tags: ["Chanakya","Akbar-Birbal","Tenali Rama","Real-Life Seekh"], grad: "linear-gradient(135deg, rgba(15,118,110,0.76), rgba(26,26,36,0.96))" }
+      ];
+      const DAILY_MAP = Object.fromEntries(DAILY_SECTIONS.map(s => [s.id, s]));
+
+      const STATUS_BANK = {
+        Attitude: { a: ["Apni pehchaan khud banata hoon,","Shant rehta hoon iska matlab dar nahi,","Rules follow nahi, khud likhta hoon,","Bheed mein nahi, alag chalta hoon,","Copy karna aasaan hai,"], b: ["kyunki shor se nahi, kaam se naam banta hai.","waqt aane par poora khel palat deta hoon.","apne level se neeche baat nahi karta.","kyunki sher kabhi raasta nahi puchta.","original rehna sabke bas ki baat nahi."], c: ["🔥 #Swag","⚡ #Attitude","👑 #LevelUp","💯 #NoLimits","🚀 #Boss"] },
+        Love:     { a: ["Meri har subah ka pehla khayal,","Tum saath ho toh har pal khaas hai,","Pyaar shor nahi karta,","Dil ne bina pooche hi,","Teri muskaan hi kaafi hai,"], b: ["sirf tumhara hi naam hota hai.","warna bheed mein bhi sab udaas hai.","bas khamoshi se saath nibhaata hai.","tumhe apna maan liya.","saari thakan mitane ke liye."], c: ["💕 #Ishq","❤️ #Forever","✨ #LoveNote","🌸 #Soulmate","💫 #You"] },
+        Sad:      { a: ["Muskurana ab aadat ban gayi hai,","Kuch log waqt ke saath badal jaate hain,","Aansu chhupana seekh liya hai,","Bheed mein bhi akelapan lagta hai,","Ab kisi se shikwa nahi raha,"], b: ["aur chup rehna sabse badi taqat.","aur yaadein wahin tham jaati hain.","duniya ko hasaana ab kaam ho gaya.","kyunki apna koi paas nahi raha.","bas khud ko samajhna seekh liya."], c: ["🌧️ #Dard","💔 #Alone","🥀 #Khamoshi","🕯️ #Feels","🌙 #Night"] },
+        Gym:      { a: ["Pasina aaj ki kahani hai,","Excuses kam, reps zyada,","Pain temporary hai dost,","Har din 1% behtar banna hai,","No shortcuts, sirf mehnat,"], b: ["aur fitness kal ki jeet.","yahi hai asli discipline.","par pride hamesha rehta hai.","aaj kal se mazboot banna hai.","yahi hai mera asli mantra."], c: ["💪 #GymMode","🏋️ #Beast","🔥 #FitIndia","⚡ #Grind","🥇 #Strong"] },
+        Royal:    { a: ["Royal khoon nahi, Royal soch hoti hai,","Izzat kama kar li jaati hai,","Apni shaan aur sadgi dono saath rakho,","Khamosh taqat sabse badi hoti hai,","Jahan kadam rakhte hain,"], b: ["aur hum usme sabse aage hain.","bheekh mein nahi maangi jaati.","yahi asli badshah ki pehchaan hai.","dikhawe se naam nahi banta.","raasta khud-ba-khud ban jaata hai."], c: ["👑 #Royal","🦁 #King","✨ #Classy","🏆 #Legend","💎 #Rare"] }
+      };
+
+      const SUVICHAR_BANK = {
+        a: ["Kamyabi ka sabse bada raaz hai—","Jo insaan apne waqt ki izzat karta hai,","Gussa hamesha aapka nuksaan karta hai,","Chhoti-chhoti koshishein roz karne se,","Bure waqt mein jo log saath dete hain,","Dusron se tulna karna chhod do,","Sachai ki raah mushkil zaroor hoti hai,","Khush rehne ke liye kam cheezein nahi,","Aaj kiya gaya imandaari ka kaam,","Jahan vinamrata aur gyaan milte hain,","Apni galtiyon se seekhne wala insaan,","Sabar aur mehnat ek aisi chaabi hain,"],
+        b: ["shuruaat karna aur lagatar lage rehna.","waqt ek din uski poori zindagi sanwaar deta hai.","aur shaant dimag har mushkil suljha deta hai.","bade se bada lakshya bhi aasaan ho jaata hai.","wahi zindagi ki sabse badi daulat hote hain.","kyunki har phool apne waqt par khilta hai.","par uska anjaam hamesha sukoon bhara hota hai.","saaf dil aur shukrguzaar soch chahiye.","kal sabse meetha phal de kar jaata hai.","wahin asli samman aur shanti milti hai.","kabhi kisi se haar nahi maanta.","jo har band kismat ka taala khol deti hain."],
+        c: ["— Swami Vivekananda Prerna","— Aaj Ka Anmol Vichar","— Subah Ki Seekh","— Zindagi Ka Mantra","— Chanakya Soch","— Geeta Saar","— Positive Mind","— Sukoon Note","— Daily Wisdom","— Himmat & Sabr","— Sacchi Seekh","— Ek Nayi Shuruaat","— Karm Hi Dharma","— Atmavishwas"]
+      };
+
+      const PAHELI_BANK = [
+        { q: "Aisi kaun si cheez hai jise jitna baanto utni hi badhti hai?", a: "Gyaan (Knowledge) aur Khushi!" },
+        { q: "Bin pairon ke chalta hoon, bin mooh ke bolta hoon, batao kaun hoon main?", a: "Waqt / Ghadi ya Telephone!" },
+        { q: "Katori par katori, beta baap se bhi gora. Batao kya?", a: "Nariyal (Coconut)!" },
+        { q: "Ek kamre mein 4 kone, har kone mein ek billi, har billi ke samne 3 billiyan. Kul kitni billiyan?", a: "Sirf 4 billiyan!" },
+        { q: "Aisa kaun sa shabd hai jo ulta padho ya seedha, same rehta hai?", a: "JAHAJ / DALDA / NAYAN / KAK!" },
+        { q: "Woh kaun hai jo subah 4 pairon par, dopahar 2 par, aur shaam 3 par chalta hai?", a: "Insaan (bachpan, jawani, budhapa)!" },
+        { q: "Jiske paas gardan hai par sir nahi hai, batao kaun hai?", a: "Botal (Bottle)!" },
+        { q: "Hamesha upar jaati hai, par kabhi neeche nahi aati. Kya?", a: "Umar (Age)!" },
+        { q: "Sone ki woh cheez hai jo sunar ki dukaan par nahi milti!", a: "Chaarpaai / Takia (Sone ke liye)!" },
+        { q: "Chaar letter ka mera naam, paani mein mera sthaan, batao kaun?", a: "Machhli / Naav / Kamal!" },
+        { q: "Kaala ghoda, safed sawari, ek utra toh dusre ki baari!", a: "Tawa aur Roti!" },
+        { q: "Koi chori nahi kar sakta, par bina maange sab le jaate hain — kya?", a: "Hawa (Air) / Roshni!" },
+        { q: "Woh kya hai jise todne ke baad hi istemal kiya jaata hai?", a: "Anda (Egg)!" },
+        { q: "Din mein soyi, raat mein royi, jitna royi utna khoyi. Kaun?", a: "Mombatti (Candle)!" },
+        { q: "Aankhein hain par dekh nahi sakti, pair nahi par daud sakti!", a: "Sui (Needle) ya Nadi (River)!" },
+        { q: "Teen akshar ka mera naam, aage se padho toh gaadi, peeche se bhi gaadi!", a: "JAHAJ!" },
+        { q: "Hari thi man bhari thi, nau lakh moti jadi thi. Batao kya?", a: "Bhutta (Corn)!" },
+        { q: "Aisi kaun si jagah hai jahan 100 log jaate hain aur 99 wapas aate hain?", a: "Shamshan ghat (ya dimaagi khel — 1 ghari)!" },
+        { q: "Chabi hai par taala nahi, khulta hai par darwaza nahi!", a: "Keyboard / Piano!" },
+        { q: "Bina chhuye toot jaati hai — woh kya hai?", a: "Khamoshi (Silence) ya Wada!" }
+      ];
+      const PAHELI_INTROS = ["Soch kar batao:", "Dimag daudao:", "Challenge time:", "Asli hoshiyar batao:", "10 second mein jawab do:", "Doston se poocho:", "Chhoti si paheli:", "Smart puzzle:", "Try karo:", "Brain teaser:"];
+      const PAHELI_HINTS = ["Jawab chhupa hai — pehle guess karo!", "Har word ko dhyan se padho.", "Answer bilkul aasaan hai!", "Aapka dimag zaroor pakad lega!", "Hint: Roz ki zindagi se juda hai.", "Family ke saath solve karo!", "Thoda ulta soch kar dekho.", "Bilkul simple logic hai!", "Dekhte hain kaun pehle batata hai.", "Sahi jawab dekhne ke liye button dabao."];
+
+      const FACTS_BANK = {
+        Itihas: [
+          "Bharat ke prachin Nalanda Vishwavidyalaya mein hazaron duniya bhar ke vidyarthi padhne aate the.",
+          "Zero (Shunya) aur Dashamlav pranali ki khoj Bharat ke mahan ganitagya Aryabhata ke kaal mein hui.",
+          "Jaipur ka Hawa Mahal bina neev ke khadi duniya ki sabse unchi imarat mein shamil hai.",
+          "Shatranj (Chess) ka janm Bharat mein 'Chaturanga' ke naam se hua tha.",
+          "Taj Mahal ke rang subah gulabi, dopahar safed, aur chandni raat mein sunehre dikhte hain."
+        ],
+        Vigyan: [
+          "Insaani dimag din-bhar mein itni bijli paida karta hai ki ek chhota LED bulb jal sakta hai.",
+          "Garam paani thande paani ke mukable kuch khaas halaton mein jaldi barf ban sakta hai (Mpemba Effect).",
+          "Insaani sharir ki sabse mazboot haddi femur (jaangh ki haddi) hoti hai jo concrete se bhi mazboot hai.",
+          "Madhumakkhi (Honeybee) 5 aankhon se dekhti hai — 2 badi aur 3 chhoti sir ke upar!",
+          "Shahad (Honey) aisi natural cheez hai jo hazaron saal tak bhi kharab nahi hoti."
+        ],
+        Space: [
+          "Chaand par insaan ke kadmon ke nishaan lakhon saal tak reh sakte hain kyunki wahan hawa nahi hai.",
+          "Shukra Grah (Venus) par ek din, uske ek saal se bhi lamba hota hai!",
+          "Surya (Sun) ke andar lagbhag 13 lakh Prithvi (Earth) sama sakti hain.",
+          "Antariksh bilkul khamosh hota hai kyunki wahan aawaz ko guzarne ke liye hawa nahi hai.",
+          "Brahaspati (Jupiter) par chalne wala Great Red Spot ek aisa toofan hai jo Prithvi se bhi bada hai."
+        ],
+        India: [
+          "Bharat mein duniya ka sabse uncha cricket ground Chail (Himachal Pradesh) mein sthit hai.",
+          "Meghalaya ka Mawsynram duniya ki sabse zyada baarish wali jagah maani jaati hai.",
+          "Bharat ka rail network duniya ke sabse bade aur busy networks mein se ek hai.",
+          "Rajasthan ka Kuldhara gaon sadiyon se rahasyamayi roop se khali hai.",
+          "Bharat mein 1,600 se zyada boliyan aur 22 mukhya bhashayein boli jaati hain."
+        ],
+        Duniya: [
+          "Japan mein ek aisi train chalti hai jo sirf seconds ki deri par bhi maafi patra deti hai.",
+          "Australia mein insaanon se zyada kangaroos ki sankhya paayi jaati hai.",
+          "Iceland mein ek bhi machhar (mosquito) nahi paaya jaata!",
+          "Blue Whale ka dil itna bada hota hai ki uska wazan ek chhoti car jaisa ho sakta hai.",
+          "Octopus ke paas 3 dil aur neela khoon hota hai!"
+        ]
+      };
+      const FACT_OUTROS = ["Kya aapko yeh pehle se pata tha?", "Duniya kitni hairaan karne wali hai!", "Apne doston ko yeh fact zaroor batayein.", "Gyaan badhane wali ek anokhi baat.", "Har roz kuch naya seekhna zaroori hai!", "Vigyan aur prakriti ka kamaal!", "Sach mein adbhut hai yeh jaankari.", "Ek aur rochak jankari aapke liye.", "Save karke yaad rakhein!", "Quiz aur exams mein kaam aa sakta hai!"];
+
+      const MUHAVARE_BANK = [
+        { p: "Aankhon ka tara hona", m: "Bahut zyada pyaara hona.", e: "Chintu apni dadi maa ki aankhon ka tara hai." },
+        { p: "Nau do gyarah hona", m: "Chupke se bhaag jaana.", e: "Police ko dekhte hi chor nau do gyarah ho gaya." },
+        { p: "Oont ke mooh mein jeera", m: "Zaroorat se bahut kam cheez milna.", e: "Bhookhe pahalwan ke liye ek samosa oont ke mooh mein jeera tha." },
+        { p: "Apna ullu seedha karna", m: "Sirf apna matlab nikalna.", e: "Aaj kal log dosti karke apna ullu seedha kar lete hain." },
+        { p: "Aasman sir par uthana", m: "Bahut zyada shor ya hangama karna.", e: "Match jeette hi mohalle ke bachon ne aasman sir par utha liya." },
+        { p: "Ek teer se do shikar", m: "Ek kaam se do faayde paana.", e: "Subah walk par jaa kar dost se bhi mil liya — ek teer se do shikar!" },
+        { p: "Ghee ke diye jalana", m: "Bahut khushi manana.", e: "Beta engineer ban gaya toh poore parivar ne ghee ke diye jalaye." },
+        { p: "Daal mein kaala hona", m: "Kuch gadbad ya shak ki baat hona.", e: "Aaj sab chupchap baithe hain, zaroor daal mein kuch kaala hai." },
+        { p: "Kaan bharna", m: "Chugli karna ya kisi ke khilaf bhadkana.", e: "Kisi ke kaan bharne par rishta kharab mat karo." },
+        { p: "Lohe ke chane chabana", m: "Bahut kathin kaam karna.", e: "UPSC pass karna lohe ke chane chabane jaisa hai." },
+        { p: "Billi ke bhagya se chhinka toota", m: "Achanak bina koshish ke faayda ho jaana.", e: "Exam cancel hua toh laga jaise billi ke bhagya se chhinka toot gaya." },
+        { p: "Sone par suhaga", m: "Achhi cheez ka aur bhi behtar ho jaana.", e: "Pehle hi job mili thi, upar se bonus — yeh toh sone par suhaga!" },
+        { p: "Naach na jaane aangan tedha", m: "Apni kami chhupa kar dusron ko dosh dena.", e: "Khud match haare aur pitch ko dosh — naach na jaane aangan tedha." },
+        { p: "Bandar kya jaane adrak ka swad", m: "Anjaan insaan keemti cheez ki kadar nahi karta.", e: "Sangeet ke bin unhe suron ki kadar nahi — bandar kya jaane adrak ka swad." },
+        { p: "Jiski laathi uski bhains", m: "Taqatwar ki hi baat chalti hai.", e: "Gali ke bade bhaiya ne ball rakh li — jiski laathi uski bhains." }
+      ];
+      const MUHAVARE_NOTES = ["Rozana ki baat-cheet mein zaroor istemal karein.", "Hindi ki khubsoorat lokokti.", "Exam aur essay dono ke liye useful!", "Dadi-nani ki zabaan se mashhoor kahawat.", "Desi gyaan jo kabhi purana nahi hota.", "Doston ko sunao aur matlab poocho!", "Bhasha ko asardar banata hai.", "Classical Hinglish wisdom.", "Asli arth samajh kar use karein.", "Pehle ke log kitni gehri baat kehte the!"];
+      const MUHAVARE_SUBJECTS = ["Ramesh", "Pappu", "Riya", "Kabir", "Mohan", "Aarav", "Ananya", "Vikram", "Neha", "Dinesh"];
+
+      const WISHES_BANK = {
+        Birthday:    { a: ["Janamdin ki dher saari badhaiyan!","Happy Birthday dost!","Aapke is khaas din par dua hai—"], b: ["Zindagi khushiyon, sehat aur kamyabi se chamakti rahe!","Har sapna sach ho aur muskaan kabhi kam na ho!","Aane wala har saal pehle se zyada shandaar ho!"] },
+        Anniversary: { a: ["Shaadi ki saalgirah mubarak ho!","Happy Anniversary lovely couple!","Aap dono ka pyaar yun hi bana rahe—"], b: ["Har din nayi yaadon aur pyaar se bhara rahe!","Sada muskurate aur ek dusre ka saath nibhate rahein!","Bhagwan aapko sukh, shanti aur lambi umar de!"] },
+        Diwali:      { a: ["Shubh Deepawali!","Diwali ke is pavitra tyohar par—","Diye ki roshni se aapka ghar chamke—"], b: ["Maa Lakshmi aur Ganesh ji ki kripa hamesha bani rahe!","Zindagi mein sukoon, samriddhi aur ujala bhar jaye!","Sabhi andhere door hon aur khushiyan barsen!"] },
+        Holi:        { a: ["Happy Holi!","Rangon ke is tyohar par dher saara pyaar—","Holi ki hardik shubhkamnayein!"], b: ["Har rang aapki zindagi mein khushiyan aur apnapan ghole!","Gujiya ki mithaas aur dosti ka rang sada gehra rahe!","Saari shikayatein bhool kar khul kar muskurayein!"] },
+        Eid:         { a: ["Eid Mubarak!","Chaand raat aur Eid ke is paak din par—","Dil se Eid ki mubarakbad!"], b: ["Aap aur aapke parivar ko aman, sehat aur barkat naseeb ho!","Sevaiyon ki mithaas ki tarah rishte hamesha meethay rahein!","Allah aapki har nek dua qubool kare!"] },
+        "New Year":  { a: ["Naye Saal ki hardik shubhkamnayein!","Happy New Year!","Ek nayi shuruaat, naye sapne—"], b: ["Yeh saal aapke liye beinteha kamyabi aur shanti lekar aaye!","Har mahina nayi umeed aur har din nayi muskaan de!","Beete saal ki achhi yaadon ke saath aage badhte rahein!"] }
+      };
+      const WISH_TAGS = ["— Dil se badhai!","— Sneh aur duaaon ke saath.","— Hamesha khush rahein!","— Lots of love & blessings.","— Aapka apna KahaniBox.","— Khushiyan banttay rahein!"];
+
+      const GHAZAL_BANK = {
+        a: ["Woh humse khafa reh kar bhi hamara haal poochte rahe,","Tere jaane ke baad bhi shaam wahin thehri rahi,","Dil ke aangan mein ab bhi ek diya jalta hai,","Kabhi chaand se poochho hum kitna jaage hain,","Alfaaz kam pad gaye jab tera zikr aaya,","Khamoshi se guzar gayi woh sard baarish ki raat,","Purani diary ke sukhe gulab ne kuch nahi kaha,","Humne har dard ko muskaan ka libaas pehnaya,","Teri aankhon mein jo samundar sa sukoon tha,","Koi humse pooche ki intezaar kaisa hota hai,"],
+        b: ["hum apni khamoshi mein unhi ka naam dhoondhte rahe.","hawa aayi, khidki hili, aur teri khushboo bikhri rahi.","koi laute ya na laute, intezaar phir bhi chalta hai.","sitare bhi aaj kal tere hi kisse sunaate hain.","phir aankhon ne hi sab kaha, aur dil bhar aaya.","yaadein rahi saath aur chandni ne thaama haath.","bas haath kaamp gaye jab tera naam padha gaya.","log wah-wah karte rahe, aur dil chupke se bhar aaya.","woh shehar chhod aaye, par dil wahin ka wahin raha.","ek khali kursi, thandi chai, aur shaam dhal jaati hai."],
+        c: ["","— Bas yahi nazm hai meri,\njo har raat likhi aur mita di jaati hai.","— Aur is tarah waqt guzar gaya,\nna shikwa raha, na koi gila.","— Dil ne kaha sab bhool jao,\npar yaadon ne phir muskura kar roka."]
+      };
+
+      const KISSE_TEMPLATES = [
+        { cat: "Chanakya", title: "Chanakya Aur Chhota Deepak", moral: "Sahi samay aur niyam se bada koi dharm nahi hota.", p: ["Ek raat ek videshi doot Acharya Chanakya se milne unki jhopdi mein aaya. Chanakya us samay do chhote deepakon ke paas baithkar kuch likh rahe the. Jaise hi doot ne baat shuru ki, Chanakya ne pehla deepak bujha diya aur dusra jalaya.", "Doot ne hairan hokar iska kaaran pucha. Chanakya ne muskurate hue kaha, \"Pehle deepak mein rajya ka tel tha kyunki main rajya ka kaam kar raha tha. Ab main aapse apni niji baat kar raha hoon, isliye apne kharche se jalne wala deepak jalaya hai.\"", "Doot ne haath jodkar pranam kiya aur jaan gaya ki jis desh ke mantri itne imandaar hon, us samrajya ko koi nahi hara sakta."] },
+        { cat: "Akbar-Birbal", title: "Sabse Bada Hathiyar Kaun Sa?", moral: "Taqat se badi cheez dimag aur samajhdari hoti hai.", p: ["Ek din Badshah Akbar ne darbar mein pucha, \"Birbal, duniya ka sabse bada hathiyar kaun sa hai?\" Kisi ne talwar kaha, kisi ne teer-kaman. Birbal shant khade muskuraate rahe.", "Birbal ne kaha, \"Jahanpanah, sabse bada hathiyar insaan ki samajhdari aur muskaan hai. Talwar dushman banaati hai, magar meethi baat aur aql dushman ko bhi dost bana deti hai.\"", "Badshah Akbar ne khush hokar Birbal ko apni anguthi inaam mein di aur kaha ki asli jeet hamesha dimag ki hoti hai."] },
+        { cat: "Tenali Rama", title: "Bhoolne Ki Dawa", moral: "Chaturai aur hasi se har uljhan aasan ho jaati hai.", p: ["Ek baar ek ghamandi vidwan ne Vijayanagar darbar mein sabko chunauti di aur bola ki koi bhi uski kitaab ki tarah tez yaad nahi rakh sakta. Tenali Rama ne muskurate hue usse kaha ki uske paas sab kuch yaad rakhne ki jaadui ghuti hai.", "Jab sabne dekhna chaha to Tenali ne ek patti dikhayi jispar likha tha — 'Abhyas aur Mehnat'. Darbar mein hasi chha gayi aur vidwan ne sharma kar haar maan li.", "Maharaj Krishnadevaraya ne Tenali ki soojh-boojh ki taarif ki."] },
+        { cat: "Real-Life Seekh", title: "Aakhri Seat Wali Amma", moral: "Chhoti si madad kisi ke poore din ko khushiyon se bhar sakti hai.", p: ["Bheed-bhari bus mein subah sab log apni-apni seat pakad kar baithe the. Ek buzurg amma bhaari thaila liye khadi thi aur har jhatke par dagmaga rahi thi. Kisi ne dhyaan nahi diya.", "Tabhi ek chhote college student ne muskurakar apni seat unhe de di aur thaila upar rakh diya. Amma ki aankhon mein aashirvaad ki chamak utar aayi.", "Us din us student ne jaana ki bada insaan woh nahi jiske paas badi gaadi ho, balki woh hai jiske paas dusron ke liye narm dil ho."] }
+      ];
+      const KISSE_SETTINGS = ["Subah ki roshni mein", "Shaam ke shaant waqt", "Tyohar ki bheed mein", "Sardiyon ki ek dopahar", "Baarish ke baad ke mausam mein", "Ek lambi yatra ke dauran"];
+      const KISSE_LESSONS = ["Hamesha sabr aur vinamrata rakho.", "Imandari sabse badi poonji hai.", "Samajhdari se har mushkil aasaan hoti hai.", "Dusron ki madad karna hi saccha sukoon hai.", "Chhoti achhai bhi bada asar chhodti hai.", "Gusse par kaabu hi asli jeet hai."];
+
+      const STATUS_PREFIXES = ["", "Note:", "Caption:", "Bio Line:", "Mood:", "Real Talk:", "Daily Vibe:", "Quote:"];
+      const FACT_INTROS = ["Kya aap jaante hain?", "Hairaan karne wala fact:", "Vigyan ke mutabik:", "Duniya ka sach:", "Mind-blowing fact:", "Aaj ki rochak baat:", "GK Booster:", "Ek anokha tathya:", "Sochne wali baat:", "Amazing Info:"];
+      const WISH_SALUTES = ["Mere pyare dost,", "Dil se yeh dua hai—", "Khushiyon bhari shubhkamnayein!", "Aap aur aapke parivar ke liye:", "Aaj ke khaas mauke par:", "Muskurate hue yeh sandesh:", "Warmest wishes!"];
+      const GHAZAL_MOODS = ["— (Khamosh Raat)", "— (Baarish Ki Yaad)", "— (Dil Ki Aawaz)", "— (Chandni Shaam)", "— (Adhoori Kahani)", "— (Purani Diary)", "— (Mehfil-e-Alfaz)"];
+
+      function getDailyItem(secId, globalId) {
+        const sec = DAILY_MAP[secId];
+        const id = Math.max(1, Math.min(sec.count, Number(globalId) || 1));
+        const localIdx = id - 1;
+        const codeId = `#${sec.prefix}${id}`;
+        const key = `${sec.prefix}:${id}`;
+
+        if (secId === "status") {
+          const tag = sec.tags[localIdx % sec.tags.length];
+          const bank = STATUS_BANK[tag];
+          const [a, b, c, pre] = pickBijective(Math.floor(localIdx / sec.tags.length), [bank.a, bank.b, bank.c, STATUS_PREFIXES], 19, 3);
+          const mood = tag === "Love" ? "love" : tag === "Sad" ? "sad" : "attitude";
+          return { key, codeId, id, type: "daily", catId: secId, catName: sec.name, subTag: tag, mood, accent: sec.accent, text: `${pre ? pre + " " : ""}${a}\n${b}`, sub: c };
+        }
+        if (secId === "suvichar") {
+          const [a, b, c] = pickBijective(localIdx, [SUVICHAR_BANK.a, SUVICHAR_BANK.b, SUVICHAR_BANK.c], 173, 29);
+          return { key, codeId, id, type: "daily", catId: secId, catName: sec.name, subTag: "Suvichar", mood: "inspire", accent: sec.accent, text: `${a}\n${b}`, sub: c };
+        }
+        if (secId === "paheli") {
+          const [item, intro, hint] = pickBijective(localIdx, [PAHELI_BANK, PAHELI_INTROS, PAHELI_HINTS], 173, 19);
+          return { key, codeId, id, type: "daily", catId: secId, catName: sec.name, subTag: "Riddle", mood: "riddle", accent: sec.accent, text: `${intro} ${item.q}`, answer: item.a, sub: hint };
+        }
+        if (secId === "facts") {
+          const tag = sec.tags[localIdx % sec.tags.length];
+          const list = FACTS_BANK[tag];
+          const [f, intro, out] = pickBijective(Math.floor(localIdx / sec.tags.length), [list, FACT_INTROS, FACT_OUTROS], 13, 2);
+          return { key, codeId, id, type: "daily", catId: secId, catName: sec.name, subTag: tag, mood: "fact", accent: sec.accent, text: `${intro} ${f} (${out})`, sub: `${tag} • Amazing Fact` };
+        }
+        if (secId === "muhavare") {
+          const [item, note, subj] = pickBijective(localIdx, [MUHAVARE_BANK, MUHAVARE_NOTES, MUHAVARE_SUBJECTS], 7, 1);
+          return { key, codeId, id, type: "daily", catId: secId, catName: sec.name, subTag: "Muhavara", mood: "moral", accent: sec.accent, title: item.p, meaning: item.m, example: `${subj} ke maamle mein — ${item.e}`, text: `${item.p}\nMatlab: ${item.m}\nUdaharan (${subj}): ${item.e}`, sub: note };
+        }
+        if (secId === "wishes") {
+          const tag = sec.tags[localIdx % sec.tags.length];
+          const bank = WISHES_BANK[tag];
+          const [sal, a, b, c] = pickBijective(Math.floor(localIdx / sec.tags.length), [WISH_SALUTES, bank.a, bank.b, WISH_TAGS], 17, 5);
+          return { key, codeId, id, type: "daily", catId: secId, catName: sec.name, subTag: tag, mood: "morning", accent: sec.accent, text: `${sal}\n${a}\n${b}\n${c}`, sub: `${tag} Wish` };
+        }
+        if (secId === "ghazal") {
+          const [a, b, c, gm] = pickBijective(localIdx, [GHAZAL_BANK.a, GHAZAL_BANK.b, GHAZAL_BANK.c, GHAZAL_MOODS], 131, 17);
+          const body = c ? `${a}\n${b}\n${c}` : `${a}\n${b}`;
+          return { key, codeId, id, type: "daily", catId: secId, catName: sec.name, subTag: c ? "4-Line Nazm" : "2-Line Ghazal", mood: "ghazal", accent: sec.accent, text: body, sub: gm };
+        }
+        // kisse (1,500 short inspirational stories)
+        const tag = sec.tags[localIdx % sec.tags.length];
+        const tpl = KISSE_TEMPLATES.find(t => t.cat === tag) || KISSE_TEMPLATES[0];
+        const [setting, lesson] = pickBijective(Math.floor(localIdx / sec.tags.length), [KISSE_SETTINGS, KISSE_LESSONS], 17, 7);
+        return {
+          key, codeId, id, type: "daily", catId: secId, catName: sec.name, subTag: tag, mood: "kisse", accent: sec.accent,
+          title: `${tpl.title} (Kissa ${codeId})`,
+          text: `${setting}, ${tpl.p[0].slice(0, 140)}...`,
+          moral: `${tpl.moral} ${lesson}`,
+          fullParas: [`${setting}, ${tpl.p[0]}`, tpl.p[1], tpl.p[2], `Seekh: ${tpl.moral} ${lesson}`],
+          sub: `${tag} • 2 min read`
+        };
+      }
+
+      /* =================================================================
+         G. HTML5 CANVAS SHARE CARD GENERATOR (HD 1080x1080 PNG)
+         ================================================================= */
+      let lastShareBlob = null;
+      let lastShareItem = null;
+
+      function wrapCanvasText(ctx, text, maxWidth) {
+        const lines = [];
+        text.split("\n").forEach(para => {
+          const words = para.split(" ");
+          let line = "";
+          words.forEach(w => {
+            const test = line ? `${line} ${w}` : w;
+            if (ctx.measureText(test).width > maxWidth && line) {
+              lines.push(line);
+              line = w;
+            } else {
+              line = test;
+            }
+          });
+          if (line) lines.push(line);
+        });
+        return lines;
+      }
+
+      function generateShareCardDataUrl(item) {
+        const canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = 1080;
+        const ctx = canvas.getContext("2d");
+
+        // Rich dark gradient backdrop
+        const bg = ctx.createLinearGradient(0, 0, 1080, 1080);
+        bg.addColorStop(0, "#0F0F16");
+        bg.addColorStop(0.55, "#191928");
+        bg.addColorStop(1, "#0B0B11");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 1080, 1080);
+
+        // Soft accent glow circle
+        const accent = item.accent || "#F97316";
+        const glow = ctx.createRadialGradient(840, 220, 40, 840, 220, 520);
+        glow.addColorStop(0, accent + "44");
+        glow.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 1080, 1080);
+
+        const glow2 = ctx.createRadialGradient(200, 900, 40, 200, 900, 420);
+        glow2.addColorStop(0, "#14B8A633");
+        glow2.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = glow2;
+        ctx.fillRect(0, 0, 1080, 1080);
+
+        // Inner rounded card frame
+        const pad = 74;
+        ctx.strokeStyle = "rgba(255,255,255,0.14)";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(pad, pad, 1080 - pad * 2, 1080 - pad * 2, 42);
+        ctx.fillStyle = "rgba(26,26,38,0.68)";
+        ctx.fill();
+        ctx.stroke();
+
+        // Top badge
+        ctx.fillStyle = accent;
+        ctx.font = "700 30px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        ctx.fillText(`${item.category || "KahaniBox"}  •  ${item.codeId || ""}`, 130, 175);
+
+        // Decorative quote mark
+        ctx.fillStyle = "rgba(255,255,255,0.11)";
+        ctx.font = "800 180px Georgia, serif";
+        ctx.fillText("“", 118, 345);
+
+        // Main wrapped text
+        ctx.fillStyle = "#F4F4F8";
+        const bodyText = String(item.text || "").slice(0, 420);
+        const fontSize = bodyText.length > 260 ? 38 : bodyText.length > 160 ? 44 : 52;
+        ctx.font = `600 ${fontSize}px Georgia, Cambria, serif`;
+        const lines = wrapCanvasText(ctx, bodyText, 820).slice(0, 11);
+        const lineH = Math.round(fontSize * 1.48);
+        const totalH = lines.length * lineH;
+        let y = Math.max(360, 560 - totalH / 2);
+        lines.forEach(ln => {
+          ctx.fillText(ln, 130, y);
+          y += lineH;
+        });
+
+        // Divider + Footer branding
+        ctx.strokeStyle = "rgba(255,255,255,0.14)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(130, 900);
+        ctx.lineTo(950, 900);
+        ctx.stroke();
+
+        ctx.fillStyle = "#E8E8ED";
+        ctx.font = "800 34px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        ctx.fillText("KahaniBox", 130, 956);
+        ctx.fillStyle = "#9A9AAF";
+        ctx.font = "500 24px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        ctx.fillText("49,000+ Offline Stories, Shayari & Jokes", 330, 954);
+
+        return canvas;
+      }
+
+      function openShareCard(item) {
+        lastShareItem = item;
+        const canvas = generateShareCardDataUrl(item);
+        $("share-preview-img").src = canvas.toDataURL("image/png");
+        canvas.toBlob(blob => { lastShareBlob = blob; }, "image/png");
+        $("share-card-modal").classList.add("open");
+      }
+
+      /* =================================================================
+         H. QUICK MOOD AUDIO PLAYER (For Shayari, Jokes & Daily Dose Cards)
+         ================================================================= */
+      let activeQuickKey = null;
+
+      function stopQuickAudio() {
+        KB.bumpTtsSession();
+        KB.cancelUnderlyingEngines();
+        stopAmbient();
+        activeQuickKey = null;
+        $("mini-mood-player").classList.remove("open");
+        document.body.classList.remove("mini-player-visible");
+        document.querySelectorAll(".content-card.tts-active").forEach(el => el.classList.remove("tts-active"));
+        document.querySelectorAll(".card-act-btn.speaking").forEach(el => el.classList.remove("speaking"));
+      }
+
+      function playItemAudio(item, cardEl) {
+        if (activeQuickKey === item.key) {
+          stopQuickAudio();
+          KB.showToast("Audio stopped");
+          return;
+        }
+        KB.stopStorySpeech(false);
+        stopQuickAudio();
+
+        const st = KB.getState();
+        const moodInfo = getMood(item.mood);
+        const useAuto = Boolean(st.autoMoodVoice);
+        const profile = useAuto ? {
+          ...KB.getVoiceProfile(moodInfo.voiceId),
+          pitch: moodInfo.pitch,
+          rate: moodInfo.rate
+        } : KB.getVoiceProfile(st.voiceId);
+
+        const session = KB.bumpTtsSession();
+        activeQuickKey = item.key;
+
+        if (cardEl) {
+          cardEl.classList.add("tts-active");
+          const btn = cardEl.querySelector("[data-act-listen]");
+          if (btn) btn.classList.add("speaking");
+        }
+
+        $("mini-mood-title").textContent = `${item.codeId} • ${item.catName}`;
+        $("mini-mood-sub").textContent = `${useAuto ? "Mood: " + moodInfo.label : "Manual: " + profile.name}${st.ambientSound ? " • Ambient ON" : ""}`;
+        $("mini-mood-player").classList.add("open");
+        document.body.classList.add("mini-player-visible");
+
+        if (st.ambientSound) startAmbient(moodInfo.ambient);
+
+        let speakText = item.text;
+        if (item.catId === "paheli" && item.answer) {
+          const ansOpen = cardEl && cardEl.querySelector(".paheli-answer.open");
+          speakText = ansOpen ? `${item.text}. Jawab hai: ${item.answer}` : `${item.text}. Soch kar jawab dekhein.`;
+        }
+
+        KB.speakChunkHybrid(
+          speakText,
+          profile,
+          { session, useStatePitch: !useAuto },
+          () => {
+            if (session !== KB.getTtsSession()) return;
+            stopQuickAudio();
+            if (moodInfo.sfx === "badum") playJokePunchlineSfx();
+          },
+          (errMsg) => {
+            if (session !== KB.getTtsSession()) return;
+            stopQuickAudio();
+            KB.showToast(errMsg);
+          }
+        );
+      }
+
+      /* =================================================================
+         I. SAVED ITEMS HELPERS (Unified Offline Bookmarks)
+         ================================================================= */
+      let savedTabType = "story"; // "story" | "shayari" | "joke" | "daily"
+
+      function isItemSaved(key) {
+        return KB.getState().savedItems.some(x => x.key === key);
+      }
+
+      function toggleSavedItem(key, type, catId, id) {
+        const st = KB.getState();
+        const idx = st.savedItems.findIndex(x => x.key === key);
+        let nowSaved = false;
+        if (idx >= 0) {
+          st.savedItems.splice(idx, 1);
+          KB.showToast(`#${key.replace(":", "")} Saved se hata diya`);
+        } else {
+          st.savedItems.unshift({ key, type, catId, id, savedAt: Date.now() });
+          nowSaved = true;
+          KB.showToast(`#${key.replace(":", "")} Saved mein add ho gaya`);
+        }
+        KB.saveState();
+        KB.updateStats();
+        document.querySelectorAll(`[data-act-save="${key}"]`).forEach(btn => {
+          btn.classList.toggle("saved", nowSaved);
+          btn.querySelector("span").textContent = nowSaved ? "Saved" : "Save";
+          const c = btn.closest(".content-card");
+          if (c) c.classList.toggle("bookmarked", nowSaved);
+        });
+        if (KB.getActiveView() === "saved" && savedTabType !== "story") renderSavedTab();
+        return nowSaved;
+      }
+
+      /* =================================================================
+         J. UNIFIED CARD RENDERER & ACTION HANDLERS
+         ================================================================= */
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => KB.showToast("Copied!")).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); KB.showToast("Copied!"); } catch { KB.showToast("Copy unavailable"); }
+        ta.remove();
+      }
+
+      function getShareText(item) {
+        if (item.catId === "paheli" && item.answer) {
+          return `${item.text}\n\n(Jawab: ${item.answer})\n\n— KahaniBox App ${item.codeId}`;
+        }
+        if (item.catId === "kisse") {
+          return `${item.title}\n\n${item.moral}\n\n— KahaniBox App ${item.codeId}`;
+        }
+        return `${item.text}\n\n— KahaniBox (${item.catName} ${item.codeId})`;
+      }
+
+      function buildContentCardHtml(item) {
+        const saved = isItemSaved(item.key);
+        const moodInfo = getMood(item.mood);
+        const isPlaying = activeQuickKey === item.key;
+
+        let bodyHtml = "";
+        if (item.catId === "muhavare") {
+          bodyHtml = `
+            <div class="content-card-title">${esc(item.title)}</div>
+            <div class="muhavara-box">
+              <div><strong>Asli Matlab:</strong> ${esc(item.meaning)}</div>
+              <div><strong>Example:</strong> ${esc(item.example)}</div>
+            </div>
+          `;
+        } else if (item.catId === "paheli") {
+          bodyHtml = `
+            <div class="content-card-body joke-text">${esc(item.text)}</div>
+            <button class="paheli-reveal-btn" type="button" data-reveal-paheli="${item.key}">👁 Jawab Dekhein (Reveal Answer)</button>
+            <div class="paheli-answer"><strong>Jawab:</strong> ${esc(item.answer)}</div>
+          `;
+        } else if (item.catId === "kisse") {
+          bodyHtml = `
+            <div class="content-card-title">${esc(item.title)}</div>
+            <div class="content-card-body joke-text" style="color:var(--text-sec);font-size:13.5px;">${esc(item.text)}</div>
+            <button class="paheli-reveal-btn" type="button" data-open-kisse="${item.id}" style="background:var(--accent-2-soft);border-color:rgba(20,184,166,0.35);color:var(--accent-2);">📖 Poori Kahani Padhein (2 min) →</button>
+          `;
+        } else {
+          const isJoke = item.type === "joke" || item.catId === "facts";
+          bodyHtml = `<div class="content-card-body ${isJoke ? "joke-text" : ""}">${esc(item.text)}</div>`;
+        }
+
+        return `
+          <div class="content-card ${saved ? "bookmarked" : ""} ${isPlaying ? "tts-active" : ""}" data-card-key="${item.key}">
+            <div class="content-card-head">
+              <div class="content-card-badges">
+                <span class="id-pill">${esc(item.codeId)}</span>
+                <span class="tag-pill" style="color:${item.accent};border-color:${item.accent}44;">${esc(item.subTag || item.catName)}</span>
+              </div>
+              <span class="mood-pill" style="font-size:9.5px;padding:2px 7px;">${esc(moodInfo.label)}</span>
+            </div>
+            ${bodyHtml}
+            <div class="card-actions">
+              <button class="card-act-btn ${saved ? "saved" : ""}" type="button" data-act-save="${item.key}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.1"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                <span>${saved ? "Saved" : "Save"}</span>
+              </button>
+              <button class="card-act-btn" type="button" data-act-copy="${item.key}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy</span>
+              </button>
+              <button class="card-act-btn whatsapp" type="button" data-act-wa="${item.key}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>WhatsApp</span>
+              </button>
+              <button class="card-act-btn" type="button" data-act-img="${item.key}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span>Card</span>
+              </button>
+              <button class="card-act-btn ${isPlaying ? "speaking" : ""}" type="button" data-act-listen="${item.key}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span>Listen</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function bindContentCardActions(container, itemLookup, originView) {
+        container.querySelectorAll("[data-act-save]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const item = itemLookup(btn.dataset.actSave);
+            if (item) toggleSavedItem(item.key, item.type, item.catId, item.id);
+          });
+        });
+        container.querySelectorAll("[data-act-copy]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const item = itemLookup(btn.dataset.actCopy);
+            if (item) copyText(getShareText(item));
+          });
+        });
+        container.querySelectorAll("[data-act-wa]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const item = itemLookup(btn.dataset.actWa);
+            if (!item) return;
+            const url = `https://wa.me/?text=${encodeURIComponent(getShareText(item))}`;
+            window.open(url, "_blank", "noopener");
+          });
+        });
+        container.querySelectorAll("[data-act-img]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const item = itemLookup(btn.dataset.actImg);
+            if (item) openShareCard({ codeId: item.codeId, category: item.catName, text: item.catId === "paheli" ? item.text : (item.catId === "muhavare" ? `${item.title}\n\nMatlab: ${item.meaning}\n${item.example}` : item.text), accent: item.accent });
+          });
+        });
+        container.querySelectorAll("[data-act-listen]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const item = itemLookup(btn.dataset.actListen);
+            if (item) playItemAudio(item, btn.closest(".content-card"));
+          });
+        });
+        container.querySelectorAll("[data-reveal-paheli]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const ans = btn.nextElementSibling;
+            if (!ans) return;
+            const open = ans.classList.toggle("open");
+            btn.textContent = open ? "🙈 Jawab Chhupayein" : "👁 Jawab Dekhein (Reveal Answer)";
+          });
+        });
+        container.querySelectorAll("[data-open-kisse]").forEach(btn => {
+          btn.addEventListener("click", () => openKisseReader(Number(btn.dataset.openKisse), originView));
+        });
+      }
+
+      function openKisseReader(id, originView) {
+        const k = getDailyItem("kisse", id);
+        KB.openCustomStory({
+          id: k.id,
+          codeId: k.codeId,
+          savedKey: k.key,
+          isCustomKissa: true,
+          moodKey: "kisse",
+          genreId: "moral",
+          accent: k.accent,
+          badgeLabel: `Jeevan Ka Kissa • ${k.subTag}`,
+          subTag: k.subTag,
+          title: k.title.replace(/\s*\(Kissa.*\)$/, ""),
+          readTime: 2,
+          moralLine: k.moral,
+          chapters: [{
+            title: "Kissa & Seekh",
+            paragraphs: k.fullParas.map(t => ({ text: t, isDialogue: t.includes('"') }))
+          }]
+        }, originView);
+      }
+
+      /* =================================================================
+         K. HUB (2x4 GRIDS) & CONTENT LIST CONTROLLER
+         ================================================================= */
+      let activeHubMode = "shayari"; // "shayari" | "joke" | "daily"
+      let activeListCtx = null;      // { mode, catId, startId, endId, subFilter, rendered, itemsCache }
+
+      function openHub(mode) {
+        activeHubMode = mode;
+        const grid = $("hub-grid");
+        if (mode === "shayari") {
+          $("hub-header-icon").innerHTML = "💕";
+          $("hub-title").textContent = "Shayari (10,000)";
+          $("hub-subtitle").textContent = "8 Categories • 1,250 unique Roman Hindi Shayari each • Save, Copy, WhatsApp, Share Card & Listen";
+          grid.innerHTML = SHAYARI_CATS.map((c, idx) => `
+            <button class="hub-card" type="button" data-hcat="shayari:${c.id}" style="--h-bg:${c.grad};">
+              <div class="hub-card-top">
+                <div class="hub-card-icon">${c.icon}</div>
+              </div>
+              <div class="hub-card-title">${esc(c.name)}</div>
+              <div class="hub-card-sub">${esc(c.sub)}</div>
+              <div class="hub-card-foot">
+                <span class="hub-count-pill">1,250</span>
+                <span style="font-size:10px;color:var(--text-sec);">#S${idx * 1250 + 1}–${(idx + 1) * 1250}</span>
+              </div>
+            </button>
+          `).join("");
+        } else if (mode === "joke") {
+          $("hub-header-icon").innerHTML = "😂";
+          $("hub-title").textContent = "Chutkule (10,000)";
+          $("hub-subtitle").textContent = "8 Categories • 1,250 unique Hinglish Jokes each • Auto Comedy Voice & Punchline SFX";
+          grid.innerHTML = JOKE_CATS.map((c, idx) => `
+            <button class="hub-card" type="button" data-hcat="joke:${c.id}" style="--h-bg:${c.grad};">
+              <div class="hub-card-top">
+                <div class="hub-card-icon">${c.icon}</div>
+              </div>
+              <div class="hub-card-title">${esc(c.name)}</div>
+              <div class="hub-card-sub">${esc(c.sub)}</div>
+              <div class="hub-card-foot">
+                <span class="hub-count-pill">1,250</span>
+                <span style="font-size:10px;color:var(--text-sec);">#J${idx * 1250 + 1}–${(idx + 1) * 1250}</span>
+              </div>
+            </button>
+          `).join("");
+        } else {
+          $("hub-header-icon").innerHTML = "✨";
+          $("hub-title").textContent = "Daily Dose (8 Sections)";
+          $("hub-subtitle").textContent = "19,000+ unique offline Status, Suvichar, Paheliyan, Facts, Muhavare, Wishes, Ghazal & Kisse";
+          grid.innerHTML = DAILY_SECTIONS.map(s => `
+            <button class="hub-card" type="button" data-hcat="daily:${s.id}" style="--h-bg:${s.grad};">
+              <div class="hub-card-top">
+                <div class="hub-card-icon">${s.icon}</div>
+              </div>
+              <div class="hub-card-title">${esc(s.name)}</div>
+              <div class="hub-card-sub">${esc(s.sub)}</div>
+              <div class="hub-card-foot">
+                <span class="hub-count-pill">${s.count.toLocaleString()}+</span>
+                <span style="font-size:10px;color:var(--text-sec);">#${s.prefix}1–${s.count}</span>
+              </div>
+            </button>
+          `).join("");
+        }
+
+        grid.querySelectorAll("[data-hcat]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const [m, cid] = btn.dataset.hcat.split(":");
+            openContentList(m, cid);
+          });
+        });
+
+        KB.switchView("hub");
+      }
+
+      function getItemBySpec(mode, catId, id) {
+        if (mode === "shayari") return getShayari(id);
+        if (mode === "joke") return getJoke(id);
+        return getDailyItem(catId, id);
+      }
+
+      function lookupItemByKey(key) {
+        const [prefix, rawId] = String(key).split(":");
+        const id = Number(rawId);
+        if (prefix === "S") return getShayari(id);
+        if (prefix === "J") return getJoke(id);
+        const sec = DAILY_SECTIONS.find(s => s.prefix === prefix);
+        if (sec) return getDailyItem(sec.id, id);
+        return null;
+      }
+
+      function openContentList(mode, catId, focusId = null) {
+        let title = "", icon = "", mood = "inspire", startId = 1, endId = 1250, tags = null;
+        if (mode === "shayari") {
+          const cIdx = SHAYARI_CATS.findIndex(c => c.id === catId);
+          const cat = SHAYARI_CATS[cIdx];
+          title = `${cat.name} (1,250)`;
+          icon = cat.icon; mood = cat.mood;
+          startId = cIdx * 1250 + 1; endId = (cIdx + 1) * 1250;
+        } else if (mode === "joke") {
+          const cIdx = JOKE_CATS.findIndex(c => c.id === catId);
+          const cat = JOKE_CATS[cIdx];
+          title = `${cat.name} (1,250)`;
+          icon = cat.icon; mood = "joke";
+          startId = cIdx * 1250 + 1; endId = (cIdx + 1) * 1250;
+        } else {
+          const sec = DAILY_MAP[catId];
+          title = `${sec.name} (${sec.count.toLocaleString()})`;
+          icon = sec.icon; mood = sec.mood;
+          startId = 1; endId = sec.count; tags = sec.tags;
+        }
+
+        activeListCtx = { mode, catId, startId, endId, subFilter: "All", tags, rendered: 0, ids: [] };
+        $("clist-icon").innerHTML = icon;
+        $("clist-title").textContent = title;
+        $("clist-mood-pill").textContent = `Mood: ${getMood(mood).label}`;
+        $("clist-search-input").value = focusId ? String(focusId) : "";
+        $("clist-jump-input").value = "";
+
+        const subChipsEl = $("clist-sub-chips");
+        if (tags && tags.length) {
+          subChipsEl.style.display = "flex";
+          const allTags = ["All", ...tags];
+          subChipsEl.innerHTML = allTags.map(t => `<button class="filter-chip ${t === "All" ? "active" : ""}" type="button" data-subchip="${esc(t)}">${esc(t)}</button>`).join("");
+          subChipsEl.querySelectorAll("[data-subchip]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              activeListCtx.subFilter = btn.dataset.subchip;
+              subChipsEl.querySelectorAll("[data-subchip]").forEach(b => b.classList.toggle("active", b === btn));
+              rebuildContentList($("clist-search-input").value);
+            });
+          });
+        } else {
+          subChipsEl.style.display = "none";
+          subChipsEl.innerHTML = "";
+        }
+
+        rebuildContentList(focusId ? String(focusId) : "");
+        $("clist-scroll").scrollTop = 0;
+        KB.switchView("clist");
+      }
+
+      function rebuildContentList(query) {
+        if (!activeListCtx) return;
+        const { mode, catId, startId, endId, subFilter } = activeListCtx;
+        const q = String(query || "").trim().toLowerCase();
+        const numMatch = q.match(/^#?[sjqvpfmwgk]?(\d+)$/i);
+        const ids = [];
+
+        if (numMatch) {
+          const target = Number(numMatch[1]);
+          if (target >= startId && target <= endId) ids.push(target);
+        } else if (q) {
+          const scanMax = Math.min(endId, startId + 1250);
+          for (let id = startId; id <= scanMax; id++) {
+            const it = getItemBySpec(mode, catId, id);
+            if (subFilter !== "All" && it.subTag !== subFilter) continue;
+            if ((it.text || "").toLowerCase().includes(q) || (it.title || "").toLowerCase().includes(q) || it.codeId.toLowerCase().includes(q) || (it.subTag || "").toLowerCase().includes(q)) {
+              ids.push(id);
+              if (ids.length >= 60) break;
+            }
+          }
+        } else {
+          for (let id = startId; id <= endId; id++) {
+            if (subFilter !== "All") {
+              const sec = DAILY_MAP[catId];
+              if (sec && sec.tags && sec.tags[(id - 1) % sec.tags.length] !== subFilter) continue;
+            }
+            ids.push(id);
+          }
+        }
+
+        activeListCtx.ids = ids;
+        activeListCtx.rendered = 0;
+        const container = $("clist-container");
+        container.innerHTML = "";
+
+        // "Aaj Ka Vichar" highlight card at top of Suvichar
+        if (mode === "daily" && catId === "suvichar" && !q) {
+          const dayNum = Math.floor(Date.now() / 86400000) % 2000 + 1;
+          const v = getDailyItem("suvichar", dayNum);
+          const aaj = document.createElement("div");
+          aaj.className = "aaj-vichar-card";
+          aaj.innerHTML = `
+            <div class="aaj-eyebrow">☀️ Aaj Ka Vichar (${v.codeId})</div>
+            <div class="content-card-body">${esc(v.text)}</div>
+            <div style="font-size:11.5px;color:var(--text-sec);">${esc(v.sub)}</div>
+            <div style="display:flex;gap:8px;margin-top:4px;">
+              <button class="btn-secondary" type="button" id="aaj-copy-btn" style="padding:7px 12px;font-size:12px;">Copy</button>
+              <button class="btn-secondary" type="button" id="aaj-share-btn" style="padding:7px 12px;font-size:12px;">Share Card</button>
+              <button class="btn-primary" type="button" id="aaj-listen-btn" style="padding:7px 14px;font-size:12px;">🔊 Listen</button>
+            </div>
+          `;
+          container.appendChild(aaj);
+          aaj.querySelector("#aaj-copy-btn").onclick = () => copyText(getShareText(v));
+          aaj.querySelector("#aaj-share-btn").onclick = () => openShareCard({ codeId: v.codeId, category: "Aaj Ka Vichar", text: v.text, accent: v.accent });
+          aaj.querySelector("#aaj-listen-btn").onclick = () => playItemAudio(v, null);
+        }
+
+        appendMoreContentItems();
+      }
+
+      function appendMoreContentItems() {
+        if (!activeListCtx) return;
+        const container = $("clist-container");
+        const oldBtn = container.querySelector(".load-more-btn");
+        if (oldBtn) oldBtn.remove();
+
+        if (activeListCtx.ids.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.innerHTML = `<div class="empty-title">Koi item nahi mila</div><div class="empty-desc">Try another keyword, Jump #ID (${activeListCtx.startId}–${activeListCtx.endId}), or tap Surprise.</div>`;
+          container.appendChild(empty);
+          return;
+        }
+
+        const slice = activeListCtx.ids.slice(activeListCtx.rendered, activeListCtx.rendered + 24);
+        const wrap = document.createElement("div");
+        wrap.style.display = "contents";
+        wrap.innerHTML = slice.map(id => buildContentCardHtml(getItemBySpec(activeListCtx.mode, activeListCtx.catId, id))).join("");
+        bindContentCardActions(wrap, lookupItemByKey, "clist");
+        container.appendChild(wrap);
+        activeListCtx.rendered += slice.length;
+
+        if (activeListCtx.rendered < activeListCtx.ids.length) {
+          const rem = activeListCtx.ids.length - activeListCtx.rendered;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "load-more-btn";
+          btn.textContent = `Load More (${rem.toLocaleString()} more)`;
+          btn.onclick = appendMoreContentItems;
+          container.appendChild(btn);
+        }
+      }
+
+      /* =================================================================
+         L. SAVED TAB UPGRADE (Kahaniyan | Shayari | Chutkule | Daily Dose)
+         ================================================================= */
+      function renderSavedTab() {
+        const container = $("saved-list-container");
+        const q = $("saved-search-input").value.trim().toLowerCase();
+        const st = KB.getState();
+        const items = st.savedItems
+          .filter(x => x.type === savedTabType)
+          .map(x => lookupItemByKey(x.key))
+          .filter(Boolean)
+          .filter(it => !q || (it.text || "").toLowerCase().includes(q) || (it.title || "").toLowerCase().includes(q) || it.codeId.toLowerCase().includes(q) || (it.catName || "").toLowerCase().includes(q));
+
+        $("saved-count-badge").textContent = `${items.length} saved`;
+        $("saved-filter-chips").style.display = "none";
+
+        if (items.length === 0) {
+          container.innerHTML = `<div class="empty-state"><div class="empty-title">Abhi koi saved ${savedTabType === "daily" ? "Daily Dose" : savedTabType} nahi</div><div class="empty-desc">Apne pasandida card par Save icon tap karein — yahan offline store ho jayega.</div></div>`;
+          return;
+        }
+        container.innerHTML = items.map(buildContentCardHtml).join("");
+        bindContentCardActions(container, lookupItemByKey, "saved");
+      }
+
+      /* =================================================================
+         M. HOME PREFIX SEARCH (#S42, #J12, #Q5, #V3, #P8, #F10, #M2, #W4, #G9, #K7)
+         ================================================================= */
+      function handleHomePrefixSearch(q, resBox) {
+        const m = String(q).trim().match(/^#?([sjqvpfmwgk])(\d+)$/i);
+        if (!m) return false;
+        const p = m[1].toUpperCase();
+        const id = Number(m[2]);
+        let item = null;
+        if (p === "S" && id >= 1 && id <= 10000) item = getShayari(id);
+        else if (p === "J" && id >= 1 && id <= 10000) item = getJoke(id);
+        else {
+          const sec = DAILY_SECTIONS.find(s => s.prefix === p);
+          if (sec && id >= 1 && id <= sec.count) item = getDailyItem(sec.id, id);
+        }
+        if (!item) return false;
+        resBox.innerHTML = `<div class="list-meta-bar"><span>Exact Match: ${item.codeId} (${esc(item.catName)})</span></div>` + buildContentCardHtml(item);
+        bindContentCardActions(resBox, lookupItemByKey, "home");
+        return true;
+      }
+
+      /* =================================================================
+         N. SYNC MOOD CONTROLS UI (Settings + Bottom Sheet)
+         ================================================================= */
+      function syncMoodControlsUi() {
+        const st = KB.getState();
+        const swAuto = $("toggle-auto-mood-voice");
+        if (swAuto) {
+          swAuto.classList.toggle("on", st.autoMoodVoice);
+          swAuto.setAttribute("aria-checked", String(st.autoMoodVoice));
+        }
+        const swAmb = $("toggle-ambient-sound");
+        if (swAmb) {
+          swAmb.classList.toggle("on", st.ambientSound);
+          swAmb.setAttribute("aria-checked", String(st.ambientSound));
+        }
+        const volSlider = $("settings-ambient-vol-slider");
+        if (volSlider) volSlider.value = st.ambientVolume;
+        const volVal = $("settings-ambient-vol-val");
+        if (volVal) volVal.textContent = `${st.ambientVolume}%`;
+
+        const sheetAuto = $("sheet-auto-mood-btn");
+        if (sheetAuto) {
+          sheetAuto.textContent = `✨ Auto Mood: ${st.autoMoodVoice ? "ON" : "OFF"}`;
+          sheetAuto.classList.toggle("active", st.autoMoodVoice);
+        }
+        const sheetAmb = $("sheet-ambient-btn");
+        if (sheetAmb) {
+          sheetAmb.textContent = `🎵 Ambient: ${st.ambientSound ? "ON" : "OFF"}`;
+          sheetAmb.classList.toggle("active", st.ambientSound);
+        }
+      }
+
+      /* =================================================================
+         O. WIRE UP ALL EVENTS
+         ================================================================= */
+      $("open-shayari-hub").addEventListener("click", () => openHub("shayari"));
+      $("open-jokes-hub").addEventListener("click", () => openHub("joke"));
+      $("open-dailydose-hub").addEventListener("click", () => openHub("daily"));
+      $("hub-back-btn").addEventListener("click", () => KB.switchView("home"));
+      $("clist-back-btn").addEventListener("click", () => {
+        stopQuickAudio();
+        KB.switchView("hub");
+      });
+
+      let clistSearchTimer = null;
+      $("clist-search-input").addEventListener("input", () => {
+        clearTimeout(clistSearchTimer);
+        clistSearchTimer = setTimeout(() => rebuildContentList($("clist-search-input").value), 160);
+      });
+      $("clist-jump-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!activeListCtx) return;
+        const num = Number($("clist-jump-input").value);
+        if (!num || num < activeListCtx.startId || num > activeListCtx.endId) {
+          KB.showToast(`Enter #ID between ${activeListCtx.startId} and ${activeListCtx.endId}`);
+          return;
+        }
+        rebuildContentList(String(num));
+        $("clist-scroll").scrollTop = 0;
+      });
+      $("clist-surprise-btn").addEventListener("click", () => {
+        if (!activeListCtx) return;
+        const span = activeListCtx.endId - activeListCtx.startId + 1;
+        const rnd = activeListCtx.startId + Math.floor(Math.random() * span);
+        $("clist-search-input").value = "";
+        rebuildContentList(String(rnd));
+        $("clist-scroll").scrollTop = 0;
+        KB.showToast(`Surprise Item #${rnd}!`);
+      });
+      $("clist-scroll").addEventListener("scroll", () => {
+        if (!activeListCtx) return;
+        const el = $("clist-scroll");
+        if (activeListCtx.rendered < activeListCtx.ids.length && el.scrollTop + el.clientHeight >= el.scrollHeight - 240) {
+          appendMoreContentItems();
+        }
+      });
+
+      // Saved primary type tabs
+      document.querySelectorAll("[data-stype]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          savedTabType = btn.dataset.stype;
+          document.querySelectorAll("[data-stype]").forEach(b => b.classList.toggle("active", b === btn));
+          if (savedTabType === "story") {
+            $("saved-filter-chips").style.display = "flex";
+            KB.renderSavedList();
+          } else {
+            renderSavedTab();
+          }
+        });
+      });
+
+      // Mini Mood Audio Player stop
+      $("mini-mood-stop").addEventListener("click", stopQuickAudio);
+
+      // Share Card Modal buttons
+      $("share-card-close").addEventListener("click", () => $("share-card-modal").classList.remove("open"));
+      $("share-card-modal").addEventListener("click", (e) => {
+        if (e.target === $("share-card-modal")) $("share-card-modal").classList.remove("open");
+      });
+      $("share-card-download").addEventListener("click", () => {
+        const src = $("share-preview-img").src;
+        if (!src) return;
+        const a = document.createElement("a");
+        a.href = src;
+        a.download = `KahaniBox-${(lastShareItem?.codeId || "card").replace(/[^a-zA-Z0-9]/g, "")}.png`;
+        a.click();
+        KB.showToast("Share Card downloaded!");
+      });
+      $("share-card-native").addEventListener("click", async () => {
+        if (lastShareBlob && navigator.canShare) {
+          try {
+            const file = new File([lastShareBlob], "kahanibox-card.png", { type: "image/png" });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({ title: "KahaniBox", text: lastShareItem?.text || "", files: [file] });
+              return;
+            }
+          } catch {}
+        }
+        $("share-card-download").click();
+      });
+
+      // Auto Mood & Ambient Sound Toggles (Settings + Bottom Sheet)
+      const toggleAutoMood = () => {
+        const st = KB.getState();
+        st.autoMoodVoice = !st.autoMoodVoice;
+        KB.saveState();
+        syncMoodControlsUi();
+        KB.showToast(`Auto Mood Voice: ${st.autoMoodVoice ? "ON" : "OFF (Manual)"}`);
+      };
+      const toggleAmbient = () => {
+        const st = KB.getState();
+        st.ambientSound = !st.ambientSound;
+        KB.saveState();
+        syncMoodControlsUi();
+        if (!st.ambientSound) stopAmbient();
+        KB.showToast(`Background Mood Sound: ${st.ambientSound ? "ON" : "OFF"}`);
+      };
+
+      $("toggle-auto-mood-voice").addEventListener("click", toggleAutoMood);
+      $("toggle-ambient-sound").addEventListener("click", toggleAmbient);
+      $("sheet-auto-mood-btn").addEventListener("click", toggleAutoMood);
+      $("sheet-ambient-btn").addEventListener("click", toggleAmbient);
+      $("settings-ambient-vol-slider").addEventListener("input", (e) => {
+        const st = KB.getState();
+        st.ambientVolume = Number(e.target.value);
+        KB.saveState();
+        $("settings-ambient-vol-val").textContent = `${st.ambientVolume}%`;
+        updateAmbientVolume();
+      });
+
+      // Expose hooks for core reader TTS & Saved/Search integration
+      window.KBMood = { getMood, startAmbient, stopAmbient, stopQuickAudio, playJokePunchlineSfx, syncMoodControlsUi };
+      window.KBMega = {
+        openHub,
+        openContentList,
+        openShareCard,
+        openKisseReader,
+        toggleSavedItem,
+        getSavedTabType: () => savedTabType,
+        renderSavedTab,
+        handleHomePrefixSearch,
+        getShayari,
+        getJoke,
+        getDailyItem,
+        SHAYARI_CATS,
+        JOKE_CATS,
+        DAILY_SECTIONS
+      };
+
+      syncMoodControlsUi();
     })();
   </script>
 </body>
